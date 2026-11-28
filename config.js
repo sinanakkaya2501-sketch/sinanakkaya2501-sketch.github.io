@@ -10,6 +10,6 @@
 window.STORE_LINKS = {
   kivilcim: {
     googlePlay: "",
-    appStore: "",
+    appStore: "https://apps.apple.com/app/id6839224243",
   },
 };
