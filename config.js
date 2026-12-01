@@ -12,4 +12,9 @@ window.STORE_LINKS = {
     googlePlay: "",
     appStore: "https://apps.apple.com/app/id6839224243",
   },
+  // Cep Okey yalnızca App Store'da (Apple ID 6841195070). Yayınlanınca bağlantıyı yapıştır:
+  //   appStore: "https://apps.apple.com/app/id6841195070",
+  cepokey: {
+    appStore: "",
+  },
 };
