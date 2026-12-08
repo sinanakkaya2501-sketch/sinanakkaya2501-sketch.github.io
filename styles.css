@@ -184,6 +184,19 @@ a { color: inherit; }
 .shots--wide { grid-template-columns: 1fr; gap: 18px; }
 .shots--wide img:nth-child(2) { transform: none; }
 
+/* ---------- Oto Sanayi (çelik ve güvenlik sarısı) ---------- */
+.game--sanayi {
+  --k-bg: #151a21; --k-panel: #222b37; --k-text: #f2f4f7; --k-dim: #9aa7b8;
+  --k-cyan: #ffb21e; --k-amber: #ffb21e; --k-violet: #d93a2b;
+  background: radial-gradient(120% 90% at 85% 10%, #2e3948 0%, var(--k-bg) 60%);
+}
+.game--sanayi .game-icon { box-shadow: 0 0 0 1px rgba(255, 178, 30, .55); }
+.game--sanayi .game-title { font-family: var(--display); font-weight: 800; letter-spacing: -.01em; text-shadow: none; }
+.game--sanayi .game-genre { font-family: var(--body); }
+.game--sanayi .game-features { color: #d5dbe4; }
+.game--sanayi .game-features li::before { box-shadow: none; }
+.game--sanayi .shots img { border-color: rgba(255, 178, 30, .35); }
+
 .more-games { color: var(--ink-soft); margin: 28px 0 0; max-width: 60ch; }
 
 /* ---------- Studio ---------- */

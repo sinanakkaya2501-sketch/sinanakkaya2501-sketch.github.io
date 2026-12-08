@@ -17,4 +17,9 @@ window.STORE_LINKS = {
   cepokey: {
     appStore: "",
   },
+  // Oto Sanayi Tycoon (Apple ID 6844694249). Yayınlanınca bağlantıyı yapıştır:
+  //   appStore: "https://apps.apple.com/app/id6844694249",
+  sanayi: {
+    appStore: "",
+  },
 };
