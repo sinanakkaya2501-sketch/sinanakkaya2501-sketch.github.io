@@ -22,4 +22,9 @@ window.STORE_LINKS = {
   sanayi: {
     appStore: "",
   },
+  // İstanbul Yaşam Simülatörü (Apple ID 6844711608). Yayınlanınca bağlantıyı yapıştır:
+  //   appStore: "https://apps.apple.com/app/id6844711608",
+  istsim: {
+    appStore: "",
+  },
 };

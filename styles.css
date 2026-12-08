@@ -197,6 +197,19 @@ a { color: inherit; }
 .game--sanayi .game-features li::before { box-shadow: none; }
 .game--sanayi .shots img { border-color: rgba(255, 178, 30, .35); }
 
+/* ---------- İstanbul Yaşam (Boğaz laciverti, vapur turuncusu) ---------- */
+.game--istsim {
+  --k-bg: #0d1b22; --k-panel: #1d303a; --k-text: #eef5f6; --k-dim: #92a9b1;
+  --k-cyan: #45c4b9; --k-amber: #f2a03d; --k-violet: #123b4a;
+  background: radial-gradient(130% 90% at 80% 0%, #164757 0%, var(--k-bg) 62%);
+}
+.game--istsim .game-icon { box-shadow: 0 0 0 1px rgba(69, 196, 185, .55); }
+.game--istsim .game-title { font-family: var(--display); font-weight: 700; text-shadow: none; }
+.game--istsim .game-genre { font-family: var(--body); }
+.game--istsim .game-features { color: #d3e2e5; }
+.game--istsim .game-features li::before { box-shadow: none; }
+.game--istsim .shots img { border-color: rgba(69, 196, 185, .35); }
+
 .more-games { color: var(--ink-soft); margin: 28px 0 0; max-width: 60ch; }
 
 /* ---------- Studio ---------- */
