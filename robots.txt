@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /onizleme.html
+
+Sitemap: https://akkplaystudio.com.tr/sitemap.xml
