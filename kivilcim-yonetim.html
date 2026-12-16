@@ -26,17 +26,24 @@
 <div id="panel" hidden>
   <div class="bar">
     <input id="search" placeholder="Oyuncu kodu ara">
-    <label>İpucu: <input id="amount" type="number" min="1" max="100" value="5" style="width:80px"></label>
+    <label>İpucu: <input id="hints" type="number" min="0" max="100" value="5" style="width:70px"></label>
+    <label>Geri alma: <input id="undos" type="number" min="0" max="100" value="0" style="width:70px"></label>
+    <input id="message" maxlength="300" placeholder="Mesaj (isteğe bağlı)" style="flex:1; min-width:220px">
     <button class="main" id="sendSelected">Seçilenlere gönder</button>
     <button id="sendAll">Herkese gönder</button>
     <button id="reload">Yenile</button>
     <button id="logout">Çıkış</button>
   </div>
+  <div class="bar">
+    <span>"Ödedim ama gelmedi" durumu için:</span>
+    <button id="adsOn">Reklamları Kaldır tanımla</button>
+    <button id="adsOff">Tanımı kaldır</button>
+  </div>
   <div class="wrap">
     <table>
       <thead><tr>
         <th><input type="checkbox" id="pickAll" aria-label="Tümünü seç"></th>
-        <th>Kod</th><th>Platform</th><th>Bölüm</th><th>Yıldız</th><th>Son giriş</th><th>Sürüm</th>
+        <th>Kod</th><th>Platform</th><th>Bölüm</th><th>Yıldız</th><th>Son giriş</th><th>Sürüm</th><th>Reklamsız</th><th>Satın alımlar</th><th>Not</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -46,7 +53,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, addDoc }
+import { getFirestore, collection, getDocs, addDoc, setDoc, doc }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // Public client settings; access is enforced by the Firestore rules, not by this page.
@@ -65,6 +72,8 @@ const say = text => { $("status").textContent = text; };
 let players = [];
 const picked = new Set();
 let denied = false;
+let notes = {};
+const ADS = { bought: "Satın aldı", gift: "Tanımlı", no: "Hayır" };
 
 function visible() {
   const q = $("search").value.trim().toUpperCase();
@@ -82,7 +91,19 @@ function draw() {
     box.setAttribute("aria-label", p.code);
     box.onchange = () => { box.checked ? picked.add(p.id) : picked.delete(p.id); };
     tr.insertCell().append(box);
-    for (const v of [p.code, p.platform, p.level, p.stars, p.seen, p.version]) tr.insertCell().textContent = v ?? "";
+    for (const v of [p.code, p.platform, p.level, p.stars, p.seen, p.version, ADS[p.ads] ?? "", p.purchases]) tr.insertCell().textContent = v ?? "";
+    const note = document.createElement("input");
+    note.value = notes[p.id] ?? "";
+    note.placeholder = "Not";
+    note.setAttribute("aria-label", p.code + " notu");
+    note.onchange = async () => {
+      try {
+        await setDoc(doc(db, "notes", p.id), { text: note.value });
+        notes[p.id] = note.value;
+        say("Not kaydedildi.");
+      } catch (e) { say("Not kaydedilemedi: " + e.message); }
+    };
+    tr.insertCell().append(note);
     rows.append(tr);
   }
 }
@@ -93,6 +114,8 @@ async function load() {
     const snap = await getDocs(collection(db, "players"));
     players = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .sort((a, b) => String(b.seen).localeCompare(String(a.seen)));
+    const saved = await getDocs(collection(db, "notes"));
+    notes = Object.fromEntries(saved.docs.map(d => [d.id, d.data().text]));
     picked.clear();
     draw();
     $("panel").hidden = false;
@@ -106,32 +129,51 @@ async function load() {
   }
 }
 
-function amount() {
-  const n = Number($("amount").value);
-  if (Number.isInteger(n) && n >= 1 && n <= 100) return n;
-  say("İpucu sayısı 1 ile 100 arasında olmalı.");
-  return 0;
+// The gift document: only the fields that carry something.
+function gift() {
+  const out = {};
+  for (const key of ["hints", "undos"]) {
+    const n = Number($(key).value || 0);
+    if (!Number.isInteger(n) || n < 0 || n > 100) { say("Sayılar 0 ile 100 arasında olmalı."); return null; }
+    if (n) out[key] = n;
+  }
+  const message = $("message").value.trim();
+  if (message) out.message = message;
+  if (!Object.keys(out).length) { say("İpucu, geri alma ya da mesaj gir."); return null; }
+  return out;
 }
 
-async function send(targets, question) {
-  const n = amount();
-  if (!n || !confirm(question(n))) return;
-  $("sendSelected").disabled = $("sendAll").disabled = true;
+function summary(g) {
+  return [g.hints && g.hints + " ipucu", g.undos && g.undos + " geri alma", g.message && "mesaj",
+    g.remove_ads === true && "Reklamları Kaldır tanımı", g.remove_ads === false && "tanımın kaldırılması"]
+    .filter(Boolean).join(", ");
+}
+
+const BUTTONS = ["sendSelected", "sendAll", "adsOn", "adsOff"];
+
+async function send(targets, data, who) {
+  if (!data || !confirm(who + ": " + summary(data) + " gönderilsin mi?")) return;
+  for (const id of BUTTONS) $(id).disabled = true;
   let done = 0;
   try {
-    for (const path of targets) { await addDoc(collection(db, ...path), { hints: n }); done++; }
+    for (const path of targets) { await addDoc(collection(db, ...path), data); done++; }
     say("Gönderildi. Oyuncu oyunu açınca alacak.");
+    $("message").value = "";
   } catch (e) {
     say(done + " gönderildi, sonra hata: " + e.message);
   }
-  $("sendSelected").disabled = $("sendAll").disabled = false;
+  for (const id of BUTTONS) $(id).disabled = false;
 }
 
-$("sendSelected").onclick = () => {
+function sendPicked(data) {
   if (!picked.size) { say("Önce oyuncu seç."); return; }
-  send([...picked].map(id => ["players", id, "gifts"]), n => picked.size + " oyuncuya " + n + " ipucu gönderilsin mi?");
-};
-$("sendAll").onclick = () => send([["gifts"]], n => "HERKESE " + n + " ipucu gönderilsin mi?");
+  send([...picked].map(id => ["players", id, "gifts"]), data, picked.size + " oyuncu");
+}
+
+$("sendSelected").onclick = () => sendPicked(gift());
+$("sendAll").onclick = () => send([["gifts"]], gift(), "HERKES");
+$("adsOn").onclick = () => sendPicked({ remove_ads: true });
+$("adsOff").onclick = () => sendPicked({ remove_ads: false });
 $("pickAll").onchange = () => {
   for (const p of visible()) $("pickAll").checked ? picked.add(p.id) : picked.delete(p.id);
   draw();
