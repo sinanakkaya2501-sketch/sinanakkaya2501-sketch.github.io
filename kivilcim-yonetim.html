@@ -58,10 +58,13 @@ const app = initializeApp({
 });
 const auth = getAuth(app);
 const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
 const $ = id => document.getElementById(id);
 const say = text => { $("status").textContent = text; };
 let players = [];
 const picked = new Set();
+let denied = false;
 
 function visible() {
   const q = $("search").value.trim().toUpperCase();
@@ -92,9 +95,14 @@ async function load() {
       .sort((a, b) => String(b.seen).localeCompare(String(a.seen)));
     picked.clear();
     draw();
+    $("panel").hidden = false;
+    $("signedOut").hidden = true;
     say(players.length + " oyuncu");
   } catch (e) {
-    say(e.code === "permission-denied" ? "Bu hesabın yetkisi yok." : "Hata: " + e.message);
+    if (e.code === "permission-denied") {
+      denied = true;
+      await signOut(auth);
+    } else say("Hata: " + e.message);
   }
 }
 
@@ -130,12 +138,17 @@ $("pickAll").onchange = () => {
 };
 $("search").oninput = draw;
 $("reload").onclick = load;
-$("login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("Giriş olmadı: " + e.message));
+$("login").onclick = () => signInWithPopup(auth, provider).catch(e => say("Giriş olmadı: " + e.message));
 $("logout").onclick = () => signOut(auth);
 onAuthStateChanged(auth, user => {
-  $("signedOut").hidden = !!user;
-  $("panel").hidden = !user;
-  if (user) load(); else say("");
+  if (user) { load(); return; }
+  players = [];
+  picked.clear();
+  draw();
+  $("panel").hidden = true;
+  $("signedOut").hidden = false;
+  say(denied ? "Bu sayfa yalnızca yöneticiye açık." : "");
+  denied = false;
 });
 </script>
 </body>
