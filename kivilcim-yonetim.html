@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KIVILCIM yönetim</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 20px; font: 15px/1.5 system-ui, sans-serif; background: #0d1020; color: #eef; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  button, input { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #39406a; background: #171b33; color: inherit; }
+  button.main { background: #ffb338; border-color: #ffb338; color: #221600; font-weight: 600; }
+  button:disabled { opacity: .5; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #262c4d; text-align: left; }
+  #status { min-height: 1.5em; color: #ffd48a; }
+</style>
+</head>
+<body>
+<h1>KIVILCIM oyuncuları</h1>
+<div id="status"></div>
+<div id="signedOut"><button class="main" id="login">Google ile giriş</button></div>
+<div id="panel" hidden>
+  <div class="bar">
+    <input id="search" placeholder="Oyuncu kodu ara">
+    <label>İpucu: <input id="amount" type="number" min="1" max="100" value="5" style="width:80px"></label>
+    <button class="main" id="sendSelected">Seçilenlere gönder</button>
+    <button id="sendAll">Herkese gönder</button>
+    <button id="reload">Yenile</button>
+    <button id="logout">Çıkış</button>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th><input type="checkbox" id="pickAll" aria-label="Tümünü seç"></th>
+        <th>Kod</th><th>Platform</th><th>Bölüm</th><th>Yıldız</th><th>Son giriş</th><th>Sürüm</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Public client settings; access is enforced by the Firestore rules, not by this page.
+const app = initializeApp({
+  apiKey: "AIzaSyAfwKsvWuh13Ogyk_tdGhHVtNLP8QptRDg",
+  authDomain: "kivilcim-oyun.firebaseapp.com",
+  projectId: "kivilcim-oyun",
+  appId: "1:1029766543623:web:a34ad026ae1616a111ada2",
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const say = text => { $("status").textContent = text; };
+let players = [];
+const picked = new Set();
+
+function visible() {
+  const q = $("search").value.trim().toUpperCase();
+  return players.filter(p => !q || String(p.code).includes(q));
+}
+
+function draw() {
+  const rows = $("rows");
+  rows.replaceChildren();
+  for (const p of visible()) {
+    const tr = document.createElement("tr");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = picked.has(p.id);
+    box.setAttribute("aria-label", p.code);
+    box.onchange = () => { box.checked ? picked.add(p.id) : picked.delete(p.id); };
+    tr.insertCell().append(box);
+    for (const v of [p.code, p.platform, p.level, p.stars, p.seen, p.version]) tr.insertCell().textContent = v ?? "";
+    rows.append(tr);
+  }
+}
+
+async function load() {
+  say("Yükleniyor…");
+  try {
+    const snap = await getDocs(collection(db, "players"));
+    players = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => String(b.seen).localeCompare(String(a.seen)));
+    picked.clear();
+    draw();
+    say(players.length + " oyuncu");
+  } catch (e) {
+    say(e.code === "permission-denied" ? "Bu hesabın yetkisi yok." : "Hata: " + e.message);
+  }
+}
+
+function amount() {
+  const n = Number($("amount").value);
+  if (Number.isInteger(n) && n >= 1 && n <= 100) return n;
+  say("İpucu sayısı 1 ile 100 arasında olmalı.");
+  return 0;
+}
+
+async function send(targets, question) {
+  const n = amount();
+  if (!n || !confirm(question(n))) return;
+  $("sendSelected").disabled = $("sendAll").disabled = true;
+  let done = 0;
+  try {
+    for (const path of targets) { await addDoc(collection(db, ...path), { hints: n }); done++; }
+    say("Gönderildi. Oyuncu oyunu açınca alacak.");
+  } catch (e) {
+    say(done + " gönderildi, sonra hata: " + e.message);
+  }
+  $("sendSelected").disabled = $("sendAll").disabled = false;
+}
+
+$("sendSelected").onclick = () => {
+  if (!picked.size) { say("Önce oyuncu seç."); return; }
+  send([...picked].map(id => ["players", id, "gifts"]), n => picked.size + " oyuncuya " + n + " ipucu gönderilsin mi?");
+};
+$("sendAll").onclick = () => send([["gifts"]], n => "HERKESE " + n + " ipucu gönderilsin mi?");
+$("pickAll").onchange = () => {
+  for (const p of visible()) $("pickAll").checked ? picked.add(p.id) : picked.delete(p.id);
+  draw();
+};
+$("search").oninput = draw;
+$("reload").onclick = load;
+$("login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("Giriş olmadı: " + e.message));
+$("logout").onclick = () => signOut(auth);
+onAuthStateChanged(auth, user => {
+  $("signedOut").hidden = !!user;
+  $("panel").hidden = !user;
+  if (user) load(); else say("");
+});
+</script>
+</body>
+</html>
