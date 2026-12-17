@@ -28,6 +28,7 @@
     <input id="search" placeholder="Oyuncu kodu ara">
     <label>İpucu: <input id="hints" type="number" min="0" max="100" value="5" style="width:70px"></label>
     <label>Geri alma: <input id="undos" type="number" min="0" max="100" value="0" style="width:70px"></label>
+    <label>Kristal: <input id="crystals" type="number" min="0" max="100" value="0" style="width:70px"></label>
     <input id="message" maxlength="300" placeholder="Mesaj (isteğe bağlı)" style="flex:1; min-width:220px">
     <button class="main" id="sendSelected">Seçilenlere gönder</button>
     <button id="sendAll">Herkese gönder</button>
@@ -132,19 +133,19 @@ async function load() {
 // The gift document: only the fields that carry something.
 function gift() {
   const out = {};
-  for (const key of ["hints", "undos"]) {
+  for (const key of ["hints", "undos", "crystals"]) {
     const n = Number($(key).value || 0);
     if (!Number.isInteger(n) || n < 0 || n > 100) { say("Sayılar 0 ile 100 arasında olmalı."); return null; }
     if (n) out[key] = n;
   }
   const message = $("message").value.trim();
   if (message) out.message = message;
-  if (!Object.keys(out).length) { say("İpucu, geri alma ya da mesaj gir."); return null; }
+  if (!Object.keys(out).length) { say("İpucu, geri alma, kristal ya da mesaj gir."); return null; }
   return out;
 }
 
 function summary(g) {
-  return [g.hints && g.hints + " ipucu", g.undos && g.undos + " geri alma", g.message && "mesaj",
+  return [g.hints && g.hints + " ipucu", g.undos && g.undos + " geri alma", g.crystals && g.crystals + " kristal hakkı", g.message && "mesaj",
     g.remove_ads === true && "Reklamları Kaldır tanımı", g.remove_ads === false && "tanımın kaldırılması"]
     .filter(Boolean).join(", ");
 }
