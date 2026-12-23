@@ -28,3 +28,19 @@ window.STORE_LINKS = {
     appStore: "",
   },
 };
+
+/*
+  WHATSAPP İLE SATIŞ
+  ------------------
+  whatsapp: Ülke koduyla, başında + ve boşluk olmadan. Örnek: "905xxxxxxxxx"
+            Boşsa sipariş düğmesi kapalı durur.
+  satista:  false iken düğme "Çıkınca haber ver" olur, true yapınca "WhatsApp'tan sipariş ver".
+  fiyat:    Görünmesini istediğin gibi yaz. Örnek: "1.499 TL". Boşsa sitede fiyat yazmaz.
+  IBAN'ı buraya yazma: bu dosya herkese açık, IBAN müşteriye WhatsApp'tan verilir.
+*/
+window.SHOP = {
+  whatsapp: "905307680705",
+  products: {
+    dusmesakin: { ad: "Düşme Sakın!", satista: false, fiyat: "" },
+  },
+};

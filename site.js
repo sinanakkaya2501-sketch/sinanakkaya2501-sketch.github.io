@@ -29,6 +29,36 @@
     });
   });
 
+  /* WhatsApp ile satış: numara, fiyat ve durum config.js içinde */
+  var shop = window.SHOP || {}, phone = String(shop.whatsapp || "").replace(/\D/g, "");
+  $$(".shop-buy").forEach(function (box) {
+    var p = (shop.products || {})[box.dataset.product] || {}, btn = $(".shop-order", box), price = $(".shop-price", box);
+    $(".shop-status", box).textContent = p.satista ? "Satışta" : "Geliştiriliyor, henüz satışta değil";
+    $("span", btn).textContent = p.satista ? "WhatsApp'tan sipariş ver" : "Çıkınca haber ver";
+    if (p.fiyat) { price.textContent = p.fiyat; price.hidden = false; }
+    if (!phone) {
+      btn.setAttribute("aria-disabled", "true");
+      btn.addEventListener("click", function (e) { e.preventDefault(); say("WhatsApp hattı henüz açılmadı."); });
+      return;
+    }
+    var msg = p.satista
+      ? "Merhaba, " + p.ad + " almak istiyorum." + (p.fiyat ? " Sitede gördüğüm fiyat: " + p.fiyat + "." : "") + " Havale/EFT bilgilerini gönderir misiniz?"
+      : "Merhaba, " + p.ad + " satışa çıkınca haber verir misiniz?";
+    btn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+    btn.target = "_blank"; btn.rel = "noopener";
+  });
+  $$("[data-shop-chip]").forEach(function (chip) {
+    if (((shop.products || {})[chip.dataset.shopChip] || {}).satista) chip.textContent = "Satışta";
+  });
+  var chat = $(".chat");
+  if (chat && !calm.matches) {
+    chat.classList.add("wait");
+    var chatSeen = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { chat.classList.remove("wait"); chatSeen.disconnect(); }
+    }, { threshold: 0.35 });
+    chatSeen.observe(chat);
+  }
+
   /* Kartlar */
   var worlds = $$(".world");
   function activate(w) { worlds.forEach(function (x) { x.classList.toggle("is-active", x === w); }); }

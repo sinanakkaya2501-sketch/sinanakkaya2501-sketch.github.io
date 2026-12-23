@@ -19,6 +19,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; lett
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--sun); padding: 10px 16px; }
 .skip:focus { left: 12px; top: 12px; }
 
+.w-dusmesakin { --bg: #86DAFF; --fg: #1B1240; --hi: #4B2AA3; }
 .w-kivilcim { --bg: #1B1057; --fg: #fff; --hi: #FFD23F; }
 .w-cepokey { --bg: #0D5B38; --fg: #fff; --hi: #FFE9B8; }
 .w-sanayi { --bg: #FFB21E; --fg: #1C2030; --hi: #1C2030; }
@@ -57,8 +58,11 @@ h1 > span:nth-child(2) > span { animation-delay: .1s; }
 .face b { display: block; margin-bottom: 6px; font: 900 clamp(2.4rem, 4.6vw, 4.4rem)/.95 var(--display); letter-spacing: -.03em; }
 .face i { font-style: normal; font-weight: 600; font-size: .95rem; padding: 6px 14px; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--fg); }
 .face i.live { background: var(--sun); color: var(--ink); box-shadow: none; }
+.w-dusmesakin .face i.live { background: #4B2AA3; color: var(--white); }
 
 /* Sahne hareketleri: kart açılınca oynar */
+.world img.scene { translate: -50% 0; width: max(100cqw, 236.2cqh); height: 100%; object-fit: cover; transform: scale(1.22); transform-origin: 50% 70%; transition: transform 1.2s var(--ease); }
+.world.is-active img.scene { transform: none; }
 .beam path { stroke-dasharray: 1; stroke-dashoffset: .56; transition: stroke-dashoffset .5s; }
 .is-active .beam path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s .25s linear; }
 .crystal { transform: scale(.55); transform-origin: 640px 350px; opacity: .35; transition: .3s; }
@@ -157,6 +161,32 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .won .gem { animation: pop .6s .45s var(--ease); transform-box: fill-box; transform-origin: center; }
 @keyframes pop { 40% { transform: scale(1.35); } }
 
+/* ---- Satış ---- */
+.shop { background: #86DAFF; padding: clamp(70px, 9vw, 140px) 0 clamp(50px, 6vw, 90px); }
+.shop-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 5vw, 80px); align-items: end; }
+.shop h2 { font-size: clamp(2.9rem, 8vw, 7.4rem); font-weight: 900; letter-spacing: -.04em; line-height: .92; color: #4B2AA3; }
+.shop-head p { font-size: 1.15rem; max-width: 30em; }
+.shop-shot { margin: clamp(26px, 3.4vw, 48px) 0; position: relative; }
+.shop-shot img { width: 100%; border-radius: 34px; }
+.shop-shot figcaption { position: absolute; left: 20px; bottom: 18px; background: var(--white); padding: 6px 14px; border-radius: 99px; font-size: .92rem; font-weight: 600; }
+.shop-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px clamp(28px, 5vw, 80px); }
+.shop h3 { font-size: 1.5rem; margin-bottom: 18px; }
+.shop-status { font: 700 1.25rem/1.3 var(--display); }
+.shop-price { font: 900 clamp(2.6rem, 5vw, 4.2rem)/1 var(--display); letter-spacing: -.03em; margin-top: 8px; }
+.shop-order { display: inline-flex; align-items: center; gap: 12px; margin: 18px 0 40px; padding: 17px 24px; font-size: 1.15rem; }
+.shop-order svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shop-order[aria-disabled] { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.shop-list li { padding: 0 0 12px 28px; position: relative; }
+.shop-list li::before { content: ""; position: absolute; left: 0; top: .42em; border-left: 12px solid #4B2AA3; border-block: 7px solid transparent; }
+.chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.chat li { justify-self: start; max-width: min(27em, 88%); padding: 13px 20px 15px; background: var(--white); border-radius: 24px 24px 24px 6px; transition: opacity .35s, transform .55s var(--ease); }
+.chat .me { justify-self: end; background: #4B2AA3; color: var(--white); border-radius: 24px 24px 6px 24px; }
+.chat b { display: block; font: 700 .95rem/1.5 var(--display); }
+.chat li:nth-child(2) { transition-delay: .35s; } .chat li:nth-child(3) { transition-delay: .7s; } .chat li:nth-child(4) { transition-delay: 1.05s; }
+.chat.wait li { opacity: 0; transform: translateY(26px) scale(.94); }
+.shop-note { margin-top: 22px; font-weight: 600; max-width: 36em; }
+.shop-legal { margin-top: clamp(36px, 4vw, 60px); font-size: .95rem; }
+
 /* ---- Stüdyo, iletişim, alt ---- */
 .studio { background: var(--cobalt); color: var(--white); padding: clamp(80px, 11vw, 170px) 0; }
 .studio h2 { font-size: 1.5rem; color: var(--sun); margin-bottom: 28px; }
@@ -178,7 +208,7 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 
 /* ---- Telefon: kartlar kaydırdıkça üst üste biner ---- */
 @media (max-width: 760px) {
-  .top nav { gap: 18px; } .top nav a:nth-child(-n+2) { display: none; }
+  .top nav { gap: 18px; } .top nav a:is(:nth-child(1), :nth-child(3), :nth-child(4)) { display: none; }
   .intro { flex-direction: column; align-items: flex-start; gap: 12px; padding-bottom: 22px; }
   .intro p { max-width: none; padding: 0; }
   .worlds { flex-direction: column; gap: 14px; flex: none; }
@@ -194,7 +224,9 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
   .game-icon { width: 64px; margin-bottom: 14px; }
   .game-features { columns: 1; }
   .shots { justify-content: flex-start; }
-  .try-grid, .foot-grid { grid-template-columns: 1fr; }
+  .try-grid, .foot-grid, .shop-head, .shop-grid { grid-template-columns: 1fr; }
+  .shop-shot { margin-inline: calc(var(--pad) * -1); }
+  .shop-shot img { border-radius: 0; height: 300px; object-fit: cover; object-position: 45% 50%; }
   .foot-links { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) { .world.w-kivilcim .scene { translate: -65% -8%; } }
