@@ -185,7 +185,6 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
   .world { flex: none; position: sticky; top: calc(12px + var(--n) * 14px); height: min(66svh, 480px); }
   .world a { border-radius: 26px; box-shadow: 0 -10px 30px -16px rgba(14, 17, 71, .5); }
   .spine { display: none; }
-  .world.w-kivilcim .scene { translate: -65% -8%; }
   .face, .is-active .face { opacity: 1; transform: none; transition: none; white-space: normal; }
   .face b { display: block; margin-bottom: 6px; font-size: 2.7rem; }
   .game-top { grid-template-columns: 1fr; min-height: 0; }
@@ -198,6 +197,7 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
   .try-grid, .foot-grid { grid-template-columns: 1fr; }
   .foot-links { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 480px) { .world.w-kivilcim .scene { translate: -65% -8%; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
