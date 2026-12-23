@@ -41,6 +41,6 @@ window.STORE_LINKS = {
 window.SHOP = {
   whatsapp: "905307680705",
   products: {
-    dusmesakin: { ad: "Düşme Sakın!", satista: false, fiyat: "" },
+    dusmesakin: { ad: "Düşme Sakın!", satista: true, fiyat: "249 TL" },
   },
 };
