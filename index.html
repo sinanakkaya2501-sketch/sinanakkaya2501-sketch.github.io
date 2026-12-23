@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AKK Play Studio: mobil oyun stüdyosu</title>
   <meta name="description" content="AKK Play Studio bağımsız bir mobil oyun stüdyosu. Kıvılcım, Cep Okey, Oto Sanayi ve İstanbul Yaşam oyunlarının resmi sitesi.">
-  <meta name="theme-color" content="#2B3AE0">
+  <meta name="theme-color" content="#E4E8FF">
   <link rel="canonical" href="https://akkplaystudio.com.tr/">
   <meta property="og:title" content="AKK Play Studio">
   <meta property="og:description" content="Oynaması kolay, bırakması zor mobil oyunlar.">
@@ -67,8 +67,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B3AE0'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FFD23F'/%3E%3C/svg%3E">
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8M3DXQB"></script>
@@ -78,6 +78,7 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
+  <noscript><style>dialog.game{display:block;position:static;height:auto}.close{display:none}.try{display:none}</style></noscript>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -85,76 +86,129 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11 8.5 2.6-2.6 3.4 2c.9.5.9 1.6 0 2.1l-3.4 2-2.6-2.6L15.8 12l-1.2-1.2ZM5 1.6l10.8 6.2-2.4 2.4L5 1.6Zm8.4 12.2 2.4 2.4L5 22.4l8.4-8.6Z"/></symbol>
   </svg>
 
-  <a class="skip" href="#oyunlar">İçeriğe geç</a>
+  <a class="skip" href="#deneme">İçeriğe geç</a>
+  <div class="stage">
+    <header class="top">
+      <a class="logo" href="#" aria-label="AKK Play Studio ana sayfa"><span class="logo-mark" aria-hidden="true"></span>AKK Play Studio</a>
+      <nav aria-label="Ana menü"><a href="#oyunlar">Oyunlar</a><a href="#deneme">Dene</a><a href="#studyo">Stüdyo</a><a href="#iletisim">İletişim</a></nav>
+    </header>
+    <div class="intro">
+      <h1><span><span>Oynaması kolay,</span></span> <span><span>bırakması zor oyunlar.</span></span></h1>
+      <p>Telefon için oyun yapan bağımsız bir stüdyoyuz. Bir kart seç, içine gir.</p>
+    </div>
+    <ul class="worlds" id="oyunlar">
+      <li class="world w-kivilcim is-active" style="--n:0">
+        <a href="#kivilcim" aria-label="Kıvılcım: Işık ve ayna bulmacası. App Store'da yayında.">
+          <svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"><path d="M100 0V800M200 0V800M300 0V800M400 0V800M500 0V800M600 0V800M700 0V800M0 80H800M0 180H800M0 280H800M0 380H800M0 480H800M0 580H800"/></g>
+<g class="beam" fill="none" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M0 330H400V165H640V330" stroke="#36D6E7" stroke-opacity=".28" stroke-width="26"/><path pathLength="1" d="M0 330H400V165H640V330" stroke="#D9FBFF" stroke-width="7"/></g>
+<g stroke-linecap="round" stroke-width="16"><path d="M362 368 438 292" stroke="#EEF3FF"/><path d="M362 203 438 127" stroke="#EEF3FF"/><path d="M602 127 678 203" stroke="#EEF3FF"/></g>
+<g class="crystal"><circle cx="640" cy="350" r="74" fill="#FFD23F" fill-opacity=".2"/><path d="M640 296 674 350 640 404 606 350Z" fill="#FFD23F"/><path d="M640 296 674 350H640Z" fill="#FFF0B0"/></g></svg>
+          <span class="spine" aria-hidden="true">Kıvılcım</span>
+          <span class="face" aria-hidden="true"><span><b>Kıvılcım</b>Işık ve ayna bulmacası</span><i class="live">App Store'da yayında</i></span>
+        </a>
+      </li>
+      <li class="world w-cepokey" style="--n:1">
+        <a href="#cepokey" aria-label="Cep Okey: Klasik Okey ve Okey 101. Çok yakında.">
+          <svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="400" cy="300" rx="470" ry="230" fill="#17804F"/><g class="tile" style="--i:-2"><rect x="352" y="190" width="96" height="138" rx="14" fill="#E3D5B4"/><rect x="352" y="184" width="96" height="136" rx="14" fill="#FFF8E7"/><text x="400" y="256" text-anchor="middle" fill="#1D58C9">9</text><circle cx="400" cy="288" r="10" fill="#1D58C9"/></g><g class="tile" style="--i:-1"><rect x="352" y="190" width="96" height="138" rx="14" fill="#E3D5B4"/><rect x="352" y="184" width="96" height="136" rx="14" fill="#FFF8E7"/><text x="400" y="256" text-anchor="middle" fill="#1D58C9">10</text><circle cx="400" cy="288" r="10" fill="#1D58C9"/></g><g class="tile" style="--i:0"><rect x="352" y="190" width="96" height="138" rx="14" fill="#E3D5B4"/><rect x="352" y="184" width="96" height="136" rx="14" fill="#FFF8E7"/><text x="400" y="256" text-anchor="middle" fill="#D3302F">11</text><circle cx="400" cy="288" r="10" fill="#D3302F"/></g><g class="tile" style="--i:1"><rect x="352" y="190" width="96" height="138" rx="14" fill="#E3D5B4"/><rect x="352" y="184" width="96" height="136" rx="14" fill="#FFF8E7"/><text x="400" y="256" text-anchor="middle" fill="#D3302F">12</text><circle cx="400" cy="288" r="10" fill="#D3302F"/></g><g class="tile" style="--i:2"><rect x="352" y="190" width="96" height="138" rx="14" fill="#E3D5B4"/><rect x="352" y="184" width="96" height="136" rx="14" fill="#FFF8E7"/><text x="400" y="256" text-anchor="middle" fill="#1B1F2E">13</text><circle cx="400" cy="288" r="10" fill="#1B1F2E"/></g>
+<path d="M-20 318H820V372H-20Z" fill="#A9672F"/><path d="M-20 318H820V330H-20Z" fill="#C98645"/><path d="M-20 372H820V392H-20Z" fill="#6E3F19"/></svg>
+          <span class="spine" aria-hidden="true">Cep Okey</span>
+          <span class="face" aria-hidden="true"><span><b>Cep Okey</b>Klasik Okey ve Okey 101</span><i class="">Çok yakında</i></span>
+        </a>
+      </li>
+      <li class="world w-sanayi" style="--n:2">
+        <a href="#sanayi" aria-label="Oto Sanayi: Tycoon: tamirhaneden holdinge. Hazırlanıyor.">
+          <svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-400 400H1200V900H-400Z" fill="#E48F00"/><path d="M170 190 400 74 630 190V400H170Z" fill="#23283A"/><path d="M150 196 400 66 650 196" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<svg x="230" y="200" width="340" height="200" viewBox="230 200 340 200"><rect x="230" y="200" width="340" height="200" fill="#FFE3A3"/>
+<g class="car"><path d="M300 330 326 268Q330 260 340 260H460Q470 260 474 268L500 330Z" fill="#D9483B"/><path d="M322 322 342 276H458L478 322Z" fill="#23283A"/><rect x="288" y="320" width="224" height="58" rx="16" fill="#EF5B4C"/><rect x="306" y="372" width="36" height="26" rx="6" fill="#23283A"/><rect x="458" y="372" width="36" height="26" rx="6" fill="#23283A"/><rect x="356" y="342" width="88" height="20" rx="4" fill="#fff"/><g class="lamp"><circle cx="318" cy="346" r="14"/><circle cx="482" cy="346" r="14"/></g></g>
+<g class="shutter"><rect x="230" y="200" width="340" height="200" fill="#C9CEDD"/><path d="M230 225H570M230 250H570M230 275H570M230 300H570M230 325H570M230 350H570M230 375H570" stroke="#9BA2B8" stroke-width="4"/><rect x="370" y="380" width="60" height="10" rx="5" fill="#23283A"/></g></svg></svg>
+          <span class="spine" aria-hidden="true">Oto Sanayi</span>
+          <span class="face" aria-hidden="true"><span><b>Oto Sanayi</b>Tycoon: tamirhaneden holdinge</span><i class="">Hazırlanıyor</i></span>
+        </a>
+      </li>
+      <li class="world w-istsim" style="--n:3">
+        <a href="#istsim" aria-label="İstanbul Yaşam: Yaşam simülasyonu: bir ömür, nesiller boyu. Hazırlanıyor.">
+          <svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="sun" cx="400" cy="210" r="92" fill="#FFB347"/>
+<g fill="#0A3E48"><path d="M0 400V330H70V290H120V340H170V310H220V400ZM580 400V320H630V280H690V330H740V300H800V400Z"/></g>
+<g fill="#FBEFD9"><path d="M290 400V330Q290 236 400 226 510 236 510 330V400Z"/><path d="M250 400V212L262 164 274 212V400ZM526 400V212L538 164 550 212V400Z"/><path d="M396 196H404V230H396Z"/><circle cx="400" cy="192" r="9"/></g>
+<g class="win" fill="#0F5561"><path d="M330 400V356Q330 338 345 338T360 356V400ZM385 400V350Q385 330 400 330T415 350V400ZM440 400V356Q440 338 455 338T470 356V400Z"/></g>
+<path d="M-400 396H1200V900H-400Z" fill="#12707D"/>
+<g class="ferry"><path d="M90 410H250L232 440H112Z" fill="#fff"/><path d="M116 388H222V410H116Z" fill="#FFE3C2"/><path d="M160 366H180V388H160Z" fill="#E4572E"/></g>
+<g class="waves" fill="none" stroke="#5CC5C6" stroke-width="8" stroke-linecap="round"><path d="M-60 456q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/></g></svg>
+          <span class="spine" aria-hidden="true">İstanbul Yaşam</span>
+          <span class="face" aria-hidden="true"><span><b>İstanbul Yaşam</b>Yaşam simülasyonu: bir ömür, nesiller boyu</span><i class="">Hazırlanıyor</i></span>
+        </a>
+      </li>
+    </ul>
+  </div>
 
-  <header class="top">
-    <a class="logo" href="#" aria-label="AKK Play Studio ana sayfa">
-      <span class="logo-mark" aria-hidden="true"></span>
-      <span class="logo-text">AKK Play Studio</span>
-    </a>
-    <nav aria-label="Ana menü">
-      <a href="#oyunlar">Oyunlar</a>
-      <a href="#studyo">Stüdyo</a>
-      <a href="#iletisim">İletişim</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-text">
-        <h1 id="hero-title">Oynaması kolay, bırakması zor oyunlar.</h1>
-        <p class="hero-lede">AKK Play Studio, telefon için oyun yapan bağımsız bir stüdyo. Işık bulmacasından okey masasına, tamirhaneden İstanbul'da bir ömre kadar dört oyun.</p>
-        <div class="hero-actions">
-          <a class="btn btn--sun" href="#oyunlar">Oyunları gör</a>
-          <a class="btn btn--ghost" href="#iletisim">Bize yaz</a>
+  <section id="deneme" class="try" aria-labelledby="try-title">
+    <div class="wrap try-grid">
+      <div class="try-text">
+        <h2 id="try-title">Işığı kristallere ulaştır</h2>
+        <p>Kıvılcım'ın temel fikri bu. Aynalara dokun, yönlerini çevir, bütün kristalleri yak.</p>
+        <p class="try-state" role="status" aria-live="polite"></p>
+        <div class="try-actions">
+          <button type="button" class="btn" id="try-next" hidden>Sonraki bölüm</button>
+          <button type="button" class="btn btn--line" id="try-reset">Baştan başla</button>
+          <a class="btn btn--line" href="#kivilcim">Kıvılcım'ı incele</a>
         </div>
       </div>
-      <div class="hero-play" aria-hidden="true">
-        <div class="hero-phone"><img src="assets/kivilcim/ekran-cozum.png" alt="" width="720" height="1055"></div>
-      </div>
-    </section>
+      <div class="board"><svg id="board" viewBox="-60 0 860 500" role="group" aria-label="Ayna bulmacası"></svg></div>
+    </div>
+  </section>
 
-    <section id="oyunlar" class="catalog" aria-labelledby="catalog-title">
-      <div class="wrap">
-        <h2 id="catalog-title" class="h2">Oyunlarımız</h2>
-        <ul class="catalog-list">
-          <li><a href="#kivilcim">
-            <img src="assets/kivilcim/icon.png" alt="" width="56" height="56">
-            <span class="cat-name">Kıvılcım<small>Işık ve ayna bulmacası</small></span>
-            <span class="chip chip--live">App Store'da</span>
-          </a></li>
-          <li><a href="#cepokey">
-            <img src="assets/cepokey/icon.png" alt="" width="56" height="56">
-            <span class="cat-name">Cep Okey<small>Klasik Okey ve Okey 101</small></span>
-            <span class="chip">Çok yakında</span>
-          </a></li>
-          <li><a href="#sanayi">
-            <img src="assets/sanayi/icon.png" alt="" width="56" height="56">
-            <span class="cat-name">Oto Sanayi<small>Tamirhaneden holdinge tycoon</small></span>
-            <span class="chip">Hazırlanıyor</span>
-          </a></li>
-          <li><a href="#istsim">
-            <img src="assets/istsim/icon.png" alt="" width="56" height="56">
-            <span class="cat-name">İstanbul Yaşam<small>Nesiller boyu yaşam simülasyonu</small></span>
-            <span class="chip">Hazırlanıyor</span>
-          </a></li>
-        </ul>
-      </div>
-    </section>
+  <section id="studyo" class="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <h2 id="studio-title">Stüdyo</h2>
+      <p class="fill">Her oyunu önce kendimiz için yapıyoruz. Bizi sıkan bir şey sizi de sıkar. Oyuncunun zamanına ve cebine saygı duyan, adil oyunlar yapıyor; geri bildirimlerinizi okuyup oyunlarımızı sizinle birlikte geliştiriyoruz.</p>
+    </div>
+  </section>
 
-    <article id="kivilcim" class="game" style="--accent:#20c4d4" aria-labelledby="kivilcim-title">
-      <div class="wrap game-inner">
-        <div class="game-body">
-          <header class="game-head">
-            <img class="game-icon" src="assets/kivilcim/icon.png" alt="" width="80" height="80">
-            <div>
-              <h3 id="kivilcim-title" class="game-title">Kıvılcım</h3>
-              <p class="game-genre">Işık ve ayna bulmacası</p>
-            </div>
-          </header>
-          <p class="game-status">App Store'da yayında, Android'de yakında.</p>
-          <p class="game-lede">Tek bir ışık kıvılcımını karanlığın içinden geçir. Aynaları çevir, ışını duvarların etrafından sektir, renkli camlarla boya ve beyaz ışığı prizmalarla ayır; ta ki tüm kristaller parlayana kadar.</p>
-          <ul class="game-features">
+  <section id="iletisim" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Bir fikrin, sorunun ya da iş birliği teklifin mi var?</h2>
+      <a class="mail" href="mailto:contact.sinanakkaya@gmail.com">contact.sinanakkaya@gmail.com</a>
+      <button type="button" class="btn btn--ink" id="copy">Adresi kopyala</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div><a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>AKK Play Studio</a>
+      <p>© <span id="year">2026</span> AKK Play Studio. Tüm hakları saklıdır.</p></div>
+      <nav class="foot-links" aria-label="Oyun destek ve gizlilik sayfaları">
+        <div><h3>Kıvılcım</h3><a href="kivilcim-destek.html">Destek</a><a href="privacy.html">Gizlilik</a></div>
+        <div><h3>Cep Okey</h3><a href="cepokey-destek.html">Destek</a><a href="cepokey-gizlilik.html">Gizlilik</a></div>
+        <div><h3>Oto Sanayi</h3><a href="sanayi-destek.html">Destek</a><a href="sanayi-gizlilik.html">Gizlilik</a></div>
+        <div><h3>İstanbul Yaşam</h3><a href="istsim-destek.html">Destek</a><a href="istsim-gizlilik.html">Gizlilik</a></div>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="kivilcim" class="game w-kivilcim" aria-labelledby="kivilcim-title">
+    <div class="game-top">
+      <button class="close" type="button" aria-label="Kapat ve oyunlara dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+      <div class="game-intro">
+        <img class="game-icon" src="assets/kivilcim/icon.png" alt="" width="84" height="84">
+        <h2 id="kivilcim-title">Kıvılcım</h2>
+        <p class="game-genre">Işık ve ayna bulmacası</p>
+        <p class="game-lede">Tek bir ışık kıvılcımını karanlığın içinden geçir. Aynaları çevir, ışını duvarların etrafından sektir, renkli camlarla boya ve beyaz ışığı prizmalarla ayır; ta ki tüm kristaller parlayana kadar.</p>
+        <ul class="stores" data-game="kivilcim">
+            <li><a class="store" data-store="appStore" href="#"><svg aria-hidden="true"><use href="#i-apple"/></svg><span class="store-text"><small>İndir</small>App Store</span><span class="store-soon">Yakında</span></a></li>
+            <li><a class="store" data-store="googlePlay" href="#"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="store-text"><small>İndir</small>Google Play</span><span class="store-soon">Yakında</span></a></li>
+          </ul>
+        <p class="game-status">App Store'da yayında, Android'de yakında.</p>
+      </div>
+      <div class="game-scene" aria-hidden="true"></div>
+    </div>
+    <div class="shots" role="group" aria-label="Kıvılcım ekran görüntüleri" tabindex="0">
+          <img src="assets/kivilcim/ekran-menu.png" alt="Kıvılcım ana menüsü" width="720" height="1055" loading="lazy">
+          <img src="assets/kivilcim/ekran-bolum.png" alt="22. bölüm: ayna ve duvarlarla dolu bir bulmaca tahtası" width="720" height="1055" loading="lazy">
+          <img src="assets/kivilcim/ekran-cozum.png" alt="38. bölüm çözüldü: prizmadan ayrılan ışınlar üç kristali yakıyor" width="720" height="1055" loading="lazy">
+        </div>
+    <div class="game-more">
+      <h3>Oyunda neler var</h3>
+      <ul class="game-features">
             <li>500 özenle hazırlanmış, hepsi çözülebilir bulmaca</li>
             <li>Aynalar, duvarlar, renk filtreleri, prizmalar, kilitli aynalar ve portallar</li>
             <li>250. bölümden sonra kristal yakma hakkı: her hafta 3 ücretsiz</li>
@@ -165,33 +219,32 @@
             <li>Tamamen çevrimdışı oynanır, hesap ya da kayıt gerekmez</li>
             <li>Türkçe ve İngilizce</li>
           </ul>
-          <ul class="stores" data-game="kivilcim">
+      <p class="game-links"><a href="kivilcim-destek.html">Destek ve sık sorulanlar</a><a href="privacy.html">Gizlilik politikası</a></p>
+    </div>
+    <a class="next w-cepokey" href="#cepokey"><span>Sıradaki oyun</span><b>Cep Okey</b></a>
+  </dialog>
+  <dialog id="cepokey" class="game w-cepokey game--wide" aria-labelledby="cepokey-title">
+    <div class="game-top">
+      <button class="close" type="button" aria-label="Kapat ve oyunlara dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+      <div class="game-intro">
+        <img class="game-icon" src="assets/cepokey/icon.png" alt="" width="84" height="84">
+        <h2 id="cepokey-title">Cep Okey</h2>
+        <p class="game-genre">Klasik Okey ve Okey 101</p>
+        <p class="game-lede">Dört arkadaş, tek masa, internet yok. Bir telefon masayı kurar, diğerleri aynı Wi‑Fi'den ya da kişisel erişim noktasından katılır. Gerçekçi çuha masada ve ahşap ıstakada, Klasik Okey'i ve Okey 101'i bir arada oyna.</p>
+        <ul class="stores" data-game="cepokey">
             <li><a class="store" data-store="appStore" href="#"><svg aria-hidden="true"><use href="#i-apple"/></svg><span class="store-text"><small>İndir</small>App Store</span><span class="store-soon">Yakında</span></a></li>
-            <li><a class="store" data-store="googlePlay" href="#"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="store-text"><small>İndir</small>Google Play</span><span class="store-soon">Yakında</span></a></li>
           </ul>
-          <p class="game-links"><a href="kivilcim-destek.html">Destek ve sık sorulanlar</a><a href="privacy.html">Gizlilik politikası</a></p>
-        </div>
-        <div class="shots" role="group" aria-label="Kıvılcım ekran görüntüleri">
-          <img src="assets/kivilcim/ekran-menu.png" alt="Kıvılcım ana menüsü" width="720" height="1055" loading="lazy">
-          <img src="assets/kivilcim/ekran-bolum.png" alt="22. bölüm: ayna ve duvarlarla dolu bir bulmaca tahtası" width="720" height="1055" loading="lazy">
-          <img src="assets/kivilcim/ekran-cozum.png" alt="38. bölüm çözüldü: prizmadan ayrılan ışınlar üç kristali yakıyor" width="720" height="1055" loading="lazy">
-        </div>
+        <p class="game-status">App Store'da çok yakında.</p>
       </div>
-    </article>
-
-    <article id="cepokey" class="game game--wide" style="--accent:#1f8a52" aria-labelledby="cepokey-title">
-      <div class="wrap game-inner">
-        <div class="game-body">
-          <header class="game-head">
-            <img class="game-icon" src="assets/cepokey/icon.png" alt="" width="80" height="80">
-            <div>
-              <h3 id="cepokey-title" class="game-title">Cep Okey</h3>
-              <p class="game-genre">Klasik Okey ve Okey 101</p>
-            </div>
-          </header>
-          <p class="game-status">App Store'da çok yakında.</p>
-          <p class="game-lede">Dört arkadaş, tek masa, internet yok. Bir telefon masayı kurar, diğerleri aynı Wi‑Fi'den ya da kişisel erişim noktasından katılır. Gerçekçi çuha masada ve ahşap ıstakada, Klasik Okey'i ve Okey 101'i bir arada oyna.</p>
-          <ul class="game-features">
+      <div class="game-scene" aria-hidden="true"></div>
+    </div>
+    <div class="shots" role="group" aria-label="Cep Okey ekran görüntüleri" tabindex="0">
+          <img src="assets/cepokey/ekran-101.png" alt="Okey 101 masası: açılan eller oyuncu başına şeritte, hangi oyuncunun nasıl açtığıyla birlikte" width="1100" height="506" loading="lazy">
+          <img src="assets/cepokey/ekran-klasik.png" alt="Klasik Okey masası: ahşap ıstakada dizilmiş taşlar ve ortada gösterge" width="1100" height="506" loading="lazy">
+        </div>
+    <div class="game-more">
+      <h3>Oyunda neler var</h3>
+      <ul class="game-features">
             <li>Klasik Okey ve Okey 101 tek uygulamada</li>
             <li>4 kişiye kadar, aynı Wi‑Fi veya hotspot üzerinden; oyun için internet gerekmez</li>
             <li>QR kod, oda kodu veya otomatik bulma ile masaya katıl</li>
@@ -199,31 +252,33 @@
             <li>Okey 101'de açılan eller oyuncu başına şeritte: kim, nasıl açtı hemen görünür</li>
             <li>Hesap ya da kayıt gerekmez; ücretsiz, reklam içerir</li>
           </ul>
-          <ul class="stores" data-game="cepokey">
+      <p class="game-links"><a href="cepokey-destek.html">Destek ve sık sorulanlar</a><a href="cepokey-gizlilik.html">Gizlilik politikası</a></p>
+    </div>
+    <a class="next w-sanayi" href="#sanayi"><span>Sıradaki oyun</span><b>Oto Sanayi</b></a>
+  </dialog>
+  <dialog id="sanayi" class="game w-sanayi" aria-labelledby="sanayi-title">
+    <div class="game-top">
+      <button class="close" type="button" aria-label="Kapat ve oyunlara dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+      <div class="game-intro">
+        <img class="game-icon" src="assets/sanayi/icon.png" alt="" width="84" height="84">
+        <h2 id="sanayi-title">Oto Sanayi</h2>
+        <p class="game-genre">Tycoon: tamirhaneden holdinge</p>
+        <p class="game-lede">İlini ve ilçeni seç, sanayide kendi tabelanı as. 250.000 TL'lik küçük bir tamirhaneyle başla; iş emri al, usta çalıştır, araç alıp sat ve holdinge kadar büyü.</p>
+        <ul class="stores" data-game="sanayi">
             <li><a class="store" data-store="appStore" href="#"><svg aria-hidden="true"><use href="#i-apple"/></svg><span class="store-text"><small>İndir</small>App Store</span><span class="store-soon">Yakında</span></a></li>
           </ul>
-          <p class="game-links"><a href="cepokey-destek.html">Destek ve sık sorulanlar</a><a href="cepokey-gizlilik.html">Gizlilik politikası</a></p>
-        </div>
-        <div class="shots" role="group" aria-label="Cep Okey ekran görüntüleri">
-          <img src="assets/cepokey/ekran-101.png" alt="Okey 101 masası: açılan eller oyuncu başına şeritte, hangi oyuncunun nasıl açtığıyla birlikte" width="1100" height="506" loading="lazy">
-          <img src="assets/cepokey/ekran-klasik.png" alt="Klasik Okey masası: ahşap ıstakada dizilmiş taşlar ve ortada gösterge" width="1100" height="506" loading="lazy">
-        </div>
+        <p class="game-status">Hazırlanıyor, App Store'da yakında.</p>
       </div>
-    </article>
-
-    <article id="sanayi" class="game" style="--accent:#f5a300" aria-labelledby="sanayi-title">
-      <div class="wrap game-inner">
-        <div class="game-body">
-          <header class="game-head">
-            <img class="game-icon" src="assets/sanayi/icon.png" alt="" width="80" height="80">
-            <div>
-              <h3 id="sanayi-title" class="game-title">Oto Sanayi</h3>
-              <p class="game-genre">Tycoon: tamirhaneden holdinge</p>
-            </div>
-          </header>
-          <p class="game-status">Hazırlanıyor, App Store'da yakında.</p>
-          <p class="game-lede">İlini ve ilçeni seç, sanayide kendi tabelanı as. 250.000 TL'lik küçük bir tamirhaneyle başla; iş emri al, usta çalıştır, araç alıp sat ve holdinge kadar büyü.</p>
-          <ul class="game-features">
+      <div class="game-scene" aria-hidden="true"></div>
+    </div>
+    <div class="shots" role="group" aria-label="Oto Sanayi Tycoon ekran görüntüleri" tabindex="0">
+          <img src="assets/sanayi/ekran-kurulus.png" alt="Kuruluş ekranı: İstanbul Çatalca seçili, dükkân tabelasında Akkaya Oto yazıyor" width="720" height="1280" loading="lazy">
+          <img src="assets/sanayi/ekran-ana.png" alt="Ana sayfa: dükkân, kasadaki para, günlük kâr ve aktif işletmeler" width="720" height="1280" loading="lazy">
+          <img src="assets/sanayi/ekran-galeri.png" alt="Oto galeri: ikinci el aracın motor ve kaporta durumu, onarım ve satış düğmeleri" width="720" height="1280" loading="lazy">
+        </div>
+    <div class="game-more">
+      <h3>Oyunda neler var</h3>
+      <ul class="game-features">
             <li>81 il ve ilçelerinden birinde kendi adınla dükkân</li>
             <li>Müşteri aracını incele, fiyat ver, işi ustana teslim et</li>
             <li>Personel, yedek parça stoğu ve finans raporları</li>
@@ -231,32 +286,33 @@
             <li>Hesap gerekmez; internetsiz de oynanır</li>
             <li>Ücretsiz, reklam içerir; uygulama içi satın alma yok</li>
           </ul>
-          <ul class="stores" data-game="sanayi">
+      <p class="game-links"><a href="sanayi-destek.html">Destek ve sık sorulanlar</a><a href="sanayi-gizlilik.html">Gizlilik politikası</a></p>
+    </div>
+    <a class="next w-istsim" href="#istsim"><span>Sıradaki oyun</span><b>İstanbul Yaşam</b></a>
+  </dialog>
+  <dialog id="istsim" class="game w-istsim" aria-labelledby="istsim-title">
+    <div class="game-top">
+      <button class="close" type="button" aria-label="Kapat ve oyunlara dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+      <div class="game-intro">
+        <img class="game-icon" src="assets/istsim/icon.png" alt="" width="84" height="84">
+        <h2 id="istsim-title">İstanbul Yaşam</h2>
+        <p class="game-genre">Yaşam simülasyonu: bir ömür, nesiller boyu</p>
+        <p class="game-lede">İstanbul'da rastgele bir ailede dünyaya gel ve hayatını yıl yıl yaşa. Okulunu, işini, evini sen seç; bugün verdiğin karar yıllar sonra karşına çıkar. Ömrün bitince çocuğunla devam et.</p>
+        <ul class="stores" data-game="istsim">
             <li><a class="store" data-store="appStore" href="#"><svg aria-hidden="true"><use href="#i-apple"/></svg><span class="store-text"><small>İndir</small>App Store</span><span class="store-soon">Yakında</span></a></li>
           </ul>
-          <p class="game-links"><a href="sanayi-destek.html">Destek ve sık sorulanlar</a><a href="sanayi-gizlilik.html">Gizlilik politikası</a></p>
-        </div>
-        <div class="shots" role="group" aria-label="Oto Sanayi Tycoon ekran görüntüleri">
-          <img src="assets/sanayi/ekran-kurulus.png" alt="Kuruluş ekranı: İstanbul Çatalca seçili, dükkân tabelasında Akkaya Oto yazıyor" width="720" height="1280" loading="lazy">
-          <img src="assets/sanayi/ekran-ana.png" alt="Ana sayfa: dükkân, kasadaki para, günlük kâr ve aktif işletmeler" width="720" height="1280" loading="lazy">
-          <img src="assets/sanayi/ekran-galeri.png" alt="Oto galeri: ikinci el aracın motor ve kaporta durumu, onarım ve satış düğmeleri" width="720" height="1280" loading="lazy">
-        </div>
+        <p class="game-status">Hazırlanıyor, App Store'da yakında.</p>
       </div>
-    </article>
-
-    <article id="istsim" class="game" style="--accent:#2fb3ad" aria-labelledby="istsim-title">
-      <div class="wrap game-inner">
-        <div class="game-body">
-          <header class="game-head">
-            <img class="game-icon" src="assets/istsim/icon.png" alt="" width="80" height="80">
-            <div>
-              <h3 id="istsim-title" class="game-title">İstanbul Yaşam</h3>
-              <p class="game-genre">Yaşam simülasyonu: bir ömür, nesiller boyu</p>
-            </div>
-          </header>
-          <p class="game-status">Hazırlanıyor, App Store'da yakında.</p>
-          <p class="game-lede">İstanbul'da rastgele bir ailede dünyaya gel ve hayatını yıl yıl yaşa. Okulunu, işini, evini sen seç; bugün verdiğin karar yıllar sonra karşına çıkar. Ömrün bitince çocuğunla devam et.</p>
-          <ul class="game-features">
+      <div class="game-scene" aria-hidden="true"></div>
+    </div>
+    <div class="shots" role="group" aria-label="İstanbul Yaşam Simülatörü ekran görüntüleri" tabindex="0">
+          <img src="assets/istsim/ekran-ana.png" alt="Ana sayfa: 27 yaşındaki karakterin mesleği, eğitimi, sağlığı ve Bir Yıl İlerlet düğmesi" width="432" height="768" loading="lazy">
+          <img src="assets/istsim/ekran-ilceler.png" alt="İstanbul ekranı: Avrupa yakasındaki ilçeler ve aylık kiraları" width="432" height="768" loading="lazy">
+          <img src="assets/istsim/ekran-telefon.png" alt="Oyun içi telefon: mesajlar, iş ilanları, emlak, banka ve diğer uygulamalar" width="432" height="768" loading="lazy">
+        </div>
+    <div class="game-more">
+      <h3>Oyunda neler var</h3>
+      <ul class="game-features">
             <li>39 ilçe, her birinde farklı hayat ve kira</li>
             <li>Eğitim, meslek, evlilik, çocuklar ve miras</li>
             <li>Oyun içi telefon: iş ilanları, emlak, banka, haberler</li>
@@ -264,66 +320,13 @@
             <li>Hesap gerekmez; internetsiz oynanır, reklam yok</li>
             <li>İsteğe bağlı iki ek paket, tek seferlik satın alma</li>
           </ul>
-          <ul class="stores" data-game="istsim">
-            <li><a class="store" data-store="appStore" href="#"><svg aria-hidden="true"><use href="#i-apple"/></svg><span class="store-text"><small>İndir</small>App Store</span><span class="store-soon">Yakında</span></a></li>
-          </ul>
-          <p class="game-links"><a href="istsim-destek.html">Destek ve sık sorulanlar</a><a href="istsim-gizlilik.html">Gizlilik politikası</a></p>
-        </div>
-        <div class="shots" role="group" aria-label="İstanbul Yaşam Simülatörü ekran görüntüleri">
-          <img src="assets/istsim/ekran-ana.png" alt="Ana sayfa: 27 yaşındaki karakterin mesleği, eğitimi, sağlığı ve Bir Yıl İlerlet düğmesi" width="432" height="768" loading="lazy">
-          <img src="assets/istsim/ekran-ilceler.png" alt="İstanbul ekranı: Avrupa yakasındaki ilçeler ve aylık kiraları" width="432" height="768" loading="lazy">
-          <img src="assets/istsim/ekran-telefon.png" alt="Oyun içi telefon: mesajlar, iş ilanları, emlak, banka ve diğer uygulamalar" width="432" height="768" loading="lazy">
-        </div>
-      </div>
-    </article>
-
-    <section id="studyo" class="studio" aria-labelledby="studio-title">
-      <div class="wrap">
-        <h2 id="studio-title" class="h2">Stüdyo</h2>
-        <p class="studio-big">AKK Play Studio, oynaması kolay ama bırakması zor oyunlar yapan bağımsız bir stüdyo.</p>
-        <div class="studio-points">
-          <div>
-            <h3>Önce eğlence</h3>
-            <p>Her oyunu önce kendimiz için yapıyoruz. Bizi sıkan bir şey sizi de sıkar.</p>
-          </div>
-          <div>
-            <h3>Saygılı tasarım</h3>
-            <p>Oyuncunun zamanına ve cebine saygı duyan, adil oyunlar.</p>
-          </div>
-          <div>
-            <h3>Topluluğa açık</h3>
-            <p>Geri bildirimlerinizi okuyor, oyunlarımızı sizinle birlikte geliştiriyoruz.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="iletisim" class="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title" class="contact-title">Bir fikrin, sorunun ya da iş birliği teklifin mi var?</h2>
-        <a class="contact-mail" href="mailto:contact.sinanakkaya@gmail.com">contact.sinanakkaya@gmail.com</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-grid">
-      <div class="foot-brand">
-        <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">AKK Play Studio</span></a>
-        <p>© <span id="year">2026</span> AKK Play Studio. Tüm hakları saklıdır.</p>
-      </div>
-      <nav class="foot-links" aria-label="Oyun destek ve gizlilik sayfaları">
-        <div><h3>Kıvılcım</h3><a href="kivilcim-destek.html">Destek</a><a href="privacy.html">Gizlilik</a></div>
-        <div><h3>Cep Okey</h3><a href="cepokey-destek.html">Destek</a><a href="cepokey-gizlilik.html">Gizlilik</a></div>
-        <div><h3>Oto Sanayi</h3><a href="sanayi-destek.html">Destek</a><a href="sanayi-gizlilik.html">Gizlilik</a></div>
-        <div><h3>İstanbul Yaşam</h3><a href="istsim-destek.html">Destek</a><a href="istsim-gizlilik.html">Gizlilik</a></div>
-      </nav>
+      <p class="game-links"><a href="istsim-destek.html">Destek ve sık sorulanlar</a><a href="istsim-gizlilik.html">Gizlilik politikası</a></p>
     </div>
-  </footer>
+    <a class="next w-kivilcim" href="#kivilcim"><span>Sıradaki oyun</span><b>Kıvılcım</b></a>
+  </dialog>
 
-  <div class="toast" role="status" aria-live="polite" hidden></div>
-
+  <div class="toast" role="status" aria-live="polite" popover="manual"></div>
   <script src="config.js"></script>
-  <script src="main.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
