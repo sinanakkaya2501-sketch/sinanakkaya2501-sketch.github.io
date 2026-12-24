@@ -42,5 +42,6 @@ window.SHOP = {
   whatsapp: "905307680705",
   products: {
     dusmesakin: { ad: "Düşme Sakın!", satista: true, fiyat: "249 TL" },
+    konak: { ad: "Karanlık Konak", satista: true, fiyat: "249 TL" },
   },
 };

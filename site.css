@@ -186,6 +186,14 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .chat.wait li { opacity: 0; transform: translateY(26px) scale(.94); }
 .shop-note { margin-top: 22px; font-weight: 600; max-width: 36em; }
 .shop-legal { margin-top: clamp(36px, 4vw, 60px); font-size: .95rem; }
+.w-konak { --bg: #17110d; --fg: #efe6d6; --hi: #ff4a3a; }
+.shop--konak { background: #17110d; color: #efe6d6; }
+.shop.shop--konak h2 { color: #ff4a3a; }
+.shop--konak .shop-list li::before { border-left-color: #ff4a3a; }
+.shop--konak figcaption, .shop--konak .chat li { color: #17110d; }
+.shop--konak .btn--ink { background: #d8261e; color: #fff; }
+.shop--konak a { color: inherit; }
+.shop--konak a.btn--ink { color: #fff; }
 
 /* ---- Stüdyo, iletişim, alt ---- */
 .studio { background: var(--cobalt); color: var(--white); padding: clamp(80px, 11vw, 170px) 0; }
