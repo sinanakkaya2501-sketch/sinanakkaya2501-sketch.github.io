@@ -59,6 +59,20 @@
     chatSeen.observe(chat);
   }
 
+  /* 4 oyun paketi: oturumda bir kez kendiliğinden açılır, menüden yine açılabilir */
+  var kampanya = $("#kampanya"), paket = shop.paket || {};
+  if (kampanya && paket.goster && phone) {
+    $(".kampanya-al", kampanya).href = "https://wa.me/" + phone + "?text=" + encodeURIComponent("Merhaba, " + paket.ad + " (" + paket.fiyat + ") almak istiyorum. Havale/EFT bilgilerini gönderir misiniz?");
+    var kapat = function () { kampanya.close(); };
+    var goster = function () { if (!kampanya.open) kampanya.showModal(); };
+    $(".kampanya-kapat", kampanya).addEventListener("click", kapat);
+    kampanya.addEventListener("click", function (e) { if (e.target === kampanya) kapat(); });
+    $$("[data-kampanya]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); goster(); }); });
+    var gordu = false;
+    try { gordu = sessionStorage.getItem("kampanya") === "1"; sessionStorage.setItem("kampanya", "1"); } catch (e) {}
+    if (!gordu && !location.hash) setTimeout(goster, 1200);
+  }
+
   /* Kartlar */
   var worlds = $$(".world");
   function activate(w) { worlds.forEach(function (x) { x.classList.toggle("is-active", x === w); }); }

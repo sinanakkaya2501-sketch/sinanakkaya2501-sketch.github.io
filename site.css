@@ -242,3 +242,25 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.shop--kelime { background: #1b1140; color: #f6f3ff; }
+.shop.shop--kelime h2 { color: #ffc83d; }
+.shop--kelime .shop-list li::before { border-left-color: #ffc83d; }
+.shop--halay { background: #6b1f3a; color: #fff6ea; }
+.shop.shop--halay h2 { color: #ffd166; }
+.shop--halay .shop-list li::before { border-left-color: #ffd166; }
+.shop--kelime figcaption, .shop--kelime .chat li, .shop--halay figcaption, .shop--halay .chat li { color: #1b1140; }
+.shop--kelime a, .shop--halay a { color: inherit; }
+.shop--kelime .btn--ink { background: #ffc83d; color: #1b1140; }
+.shop--halay .btn--ink { background: #ffd166; color: #4a1027; }
+.shop .shop-shot--dikey { display: flex; justify-content: center; gap: clamp(10px, 2vw, 28px); }
+.shop .shop-shot--dikey img { width: min(48%, 340px); height: auto; border-radius: 26px; object-fit: contain; }
+.kampanya { margin: auto; width: min(92vw, 420px); border: 0; border-radius: 28px; padding: 34px 26px 24px; text-align: center; background: var(--sun); color: var(--ink); }
+.kampanya::backdrop { background: rgb(14 17 71 / .65); }
+.kampanya h2 { font: 900 2.4rem/1 var(--display); }
+.kampanya-ust { font-weight: 700; margin-bottom: 4px; }
+.kampanya-fiyat { margin: 14px 0; font-family: var(--display); }
+.kampanya-fiyat s { font-size: 1.6rem; opacity: .6; margin-right: 8px; }
+.kampanya-fiyat strong { font-size: 3.6rem; font-weight: 900; }
+.kampanya-al { display: inline-block; margin-top: 18px; }
+.kampanya-kucuk { font-size: .85rem; margin-top: 14px; }
+.kampanya-kapat { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 2rem; cursor: pointer; }

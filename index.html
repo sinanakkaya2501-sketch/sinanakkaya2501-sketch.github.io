@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261224a">
+  <link rel="stylesheet" href="site.css?v=20261224b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B3AE0'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FFD23F'/%3E%3C/svg%3E">
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8M3DXQB"></script>
@@ -90,7 +90,7 @@
   <div class="stage">
     <header class="top">
       <a class="logo" href="#" aria-label="AKK Play Studio ana sayfa"><span class="logo-mark" aria-hidden="true"></span>AKK Play Studio</a>
-      <nav aria-label="Ana menü"><a href="#oyunlar">Oyunlar</a><a href="#satis">Satın al</a><a href="#deneme">Dene</a><a href="#studyo">Stüdyo</a><a href="#iletisim">İletişim</a></nav>
+      <nav aria-label="Ana menü"><a href="#oyunlar">Oyunlar</a><a href="#satis">Satın al</a><a href="#kampanya" data-kampanya>4 oyun 800 TL</a><a href="#deneme">Dene</a><a href="#studyo">Stüdyo</a><a href="#iletisim">İletişim</a></nav>
     </header>
     <div class="intro">
       <h1><span><span>Oynaması kolay,</span></span> <span><span>bırakması zor oyunlar.</span></span></h1>
@@ -239,6 +239,80 @@
       </div>
       <p class="shop-legal">Karanlık Konak bağımsız bir üründür; TikTok ile resmi bir bağı yoktur. TikTok bağlantısı resmi olmayan bir yöntemle kurulur; TikTok tarafındaki değişiklikler bağlantıyı geçici olarak bozabilir.</p>
       <p class="shop-legal"><a href="konak-satis.html">Satış sözleşmesi ve iade koşulu</a> · <a href="konak-gizlilik.html">Gizlilik ve KVKK</a> · Teslim edilen lisans kodunda iade yoktur.</p>
+    </div>
+  </section>
+
+  <section id="kelime" class="shop shop--kelime" aria-labelledby="kelime-title">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2 id="kelime-title">Kelime Avı</h2>
+        <p>TikTok canlı yayınları için kelime oyunu. Ekranda gizli bir kelime durur; izleyiciler yoruma yazar, ilk bilen puanı alır.</p>
+      </div>
+      <figure class="shop-shot shop-shot--dikey"><img src="assets/kelime/soru.png" alt="Kelime Avı: harflerin bir kısmı açık gizli kelime" width="450" height="800" loading="lazy"><img src="assets/kelime/bildi.png" alt="Kelime Avı: kelimeyi bilen izleyici ve skor tablosu" width="450" height="800" loading="lazy"><figcaption>Oyun içi görüntüler</figcaption></figure>
+      <div class="shop-grid">
+        <div class="shop-buy" data-product="kelime">
+          <p class="shop-status"></p>
+          <p class="shop-price" hidden></p>
+          <p class="shop-note">2 haftalık lisans, tanıtım fiyatı.</p>
+          <a class="btn btn--ink shop-order" href="#kelime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3Z"/><path d="M8.500 10.500h7M8.500 13.700h4.500"/></svg><span></span></a>
+          <h3>Pakette neler var</h3>
+          <ul class="shop-list"><li>200’den fazla Türkçe kelime, sekiz kategori</li><li>Yorumla tahmin; Türkçe harfsiz yazan da bilir</li><li>Takip, paylaşım ve beğeni hedefiyle harf açılır</li><li>Hediyeyle harf açma ve 3 tur 2× puan (TikTok kuralları hediye karşılığı avantajı sınırlayabilir)</li><li>Ayrı yayıncı paneli ve deneme modu</li><li>Windows 10 ve 11</li><li>TikTok bağlantı bileşenleri kurulum sırasında otomatik indirilir (internet gerekir)</li></ul>
+        </div>
+        <div class="shop-how">
+          <h3>Sipariş WhatsApp'ta böyle ilerler</h3>
+          <ol class="chat">
+            <li class="me"><b>Sen</b>Kelime Avı almak istediğini yazıyorsun.</li>
+            <li><b>AKK Play Studio</b>Fiyatı, IBAN'ı ve hesap sahibinin adını gönderiyoruz.</li>
+            <li class="me"><b>Sen</b>Havale ya da EFT yapıp dekontu paylaşıyorsun.</li>
+            <li><b>AKK Play Studio</b>Ödeme hesaba geçince lisans anahtarını yolluyoruz.</li>
+          </ol>
+          <p class="shop-note">IBAN'ı yalnızca bu sitedeki WhatsApp hattından veririz. Başka bir yerden gelen hesap numarasına ödeme yapma.</p>
+        </div>
+      </div>
+      <div class="shop-download" style="margin-top:32px">
+        <a class="btn btn--ink" href="indir/KelimeAvi-kurulum.exe" download>Windows için indir (kurulum, 27 MB)</a>
+        <p class="shop-note">Oyunu açmak için e-posta ile hesap ve lisans anahtarı gerekir. Windows "bilinmeyen yayıncı" uyarısı gösterebilir: "Ek bilgi", ardından "Yine de çalıştır".</p>
+        <p class="shop-note">SHA-256: <span style="word-break:break-all">f8c7247edd0a99e0d0aa08f7a155aa45ea585c664f311a1b59304b414395044a</span></p>
+      </div>
+      <p class="shop-legal">Kelime Avı bağımsız bir üründür; TikTok ile resmi bir bağı yoktur. TikTok bağlantısı resmi olmayan bir yöntemle kurulur; TikTok tarafındaki değişiklikler bağlantıyı geçici olarak bozabilir.</p>
+      <p class="shop-legal"><a href="kelimeavi-satis.html">Satış sözleşmesi ve iade koşulu</a> · <a href="kelimeavi-gizlilik.html">Gizlilik ve KVKK</a> · Teslim edilen lisans anahtarında iade yoktur.</p>
+    </div>
+  </section>
+
+  <section id="halay" class="shop shop--halay" aria-labelledby="halay-title">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2 id="halay-title">Halay</h2>
+        <p>TikTok canlı yayınları için düğün oyunu. KATIL yazan halaya girer, halka büyüdükçe büyür; en çok hediye atanlar damat ve gelin olur.</p>
+      </div>
+      <figure class="shop-shot shop-shot--dikey"><img src="assets/halay/halay.png" alt="Halay: damat, gelin, davulcu, zurnacı ve halay halkası" width="450" height="800" loading="lazy"><img src="assets/halay/kalabalik.png" alt="Halay: kalabalık iç içe halkalar ve coşku anı" width="450" height="800" loading="lazy"><figcaption>Oyun içi görüntüler</figcaption></figure>
+      <div class="shop-grid">
+        <div class="shop-buy" data-product="halay">
+          <p class="shop-status"></p>
+          <p class="shop-price" hidden></p>
+          <p class="shop-note">2 haftalık lisans, tanıtım fiyatı.</p>
+          <a class="btn btn--ink shop-order" href="#halay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3Z"/><path d="M8.500 10.500h7M8.500 13.700h4.500"/></svg><span></span></a>
+          <h3>Pakette neler var</h3>
+          <ul class="shop-list"><li>KATIL yazan herkes halaya katılır (150 kişiye kadar)</li><li>Hediye sırasına göre damat, gelin, halay başı, davulcu ve zurnacı (18+)</li><li>Davul zurna müziği; panelden kapatılır</li><li>Beğeni hedefinde halay coşar</li><li>Ayrı yayıncı paneli ve deneme modu</li><li>Windows 10 ve 11</li><li>TikTok bağlantı bileşenleri kurulum sırasında otomatik indirilir (internet gerekir)</li></ul>
+        </div>
+        <div class="shop-how">
+          <h3>Sipariş WhatsApp'ta böyle ilerler</h3>
+          <ol class="chat">
+            <li class="me"><b>Sen</b>Halay almak istediğini yazıyorsun.</li>
+            <li><b>AKK Play Studio</b>Fiyatı, IBAN'ı ve hesap sahibinin adını gönderiyoruz.</li>
+            <li class="me"><b>Sen</b>Havale ya da EFT yapıp dekontu paylaşıyorsun.</li>
+            <li><b>AKK Play Studio</b>Ödeme hesaba geçince lisans anahtarını yolluyoruz.</li>
+          </ol>
+          <p class="shop-note">IBAN'ı yalnızca bu sitedeki WhatsApp hattından veririz. Başka bir yerden gelen hesap numarasına ödeme yapma.</p>
+        </div>
+      </div>
+      <div class="shop-download" style="margin-top:32px">
+        <a class="btn btn--ink" href="indir/Halay-kurulum.exe" download>Windows için indir (kurulum, 27 MB)</a>
+        <p class="shop-note">Oyunu açmak için e-posta ile hesap ve lisans anahtarı gerekir. Windows "bilinmeyen yayıncı" uyarısı gösterebilir: "Ek bilgi", ardından "Yine de çalıştır".</p>
+        <p class="shop-note">SHA-256: <span style="word-break:break-all">4cb2229b40f000dd3ed4a1b3ada64e39b7e47e85c3153f2246907e4f209fff62</span></p>
+      </div>
+      <p class="shop-legal">Halay bağımsız bir üründür; TikTok ile resmi bir bağı yoktur. TikTok bağlantısı resmi olmayan bir yöntemle kurulur; TikTok tarafındaki değişiklikler bağlantıyı geçici olarak bozabilir.</p>
+      <p class="shop-legal"><a href="halay-satis.html">Satış sözleşmesi ve iade koşulu</a> · <a href="halay-gizlilik.html">Gizlilik ve KVKK</a> · Teslim edilen lisans anahtarında iade yoktur.</p>
     </div>
   </section>
 
@@ -426,8 +500,18 @@
     <a class="next w-kivilcim" href="#kivilcim"><span>Sıradaki oyun</span><b>Kıvılcım</b></a>
   </dialog>
 
+  <dialog id="kampanya" class="kampanya" aria-labelledby="kampanya-baslik">
+    <button type="button" class="kampanya-kapat" aria-label="Kapat">×</button>
+    <p class="kampanya-ust">Yayıncı paketi</p>
+    <h2 id="kampanya-baslik">4 oyun birden</h2>
+    <p class="kampanya-fiyat"><s>1000 TL</s> <strong>800 TL</strong></p>
+    <p>Düşme Sakın!, Karanlık Konak, Kelime Avı ve Halay. Her biri için 2 haftalık lisans, 1 bilgisayar.</p>
+    <a class="btn btn--ink kampanya-al" target="_blank" rel="noopener">WhatsApp'tan paketi al</a>
+    <p class="kampanya-kucuk">Teslim edilen lisans anahtarında iade yoktur. Sözleşmeler her oyunun bölümünde.</p>
+  </dialog>
+
   <div class="toast" role="status" aria-live="polite" popover="manual"></div>
-  <script src="config.js?v=20261224a"></script>
-  <script src="site.js?v=20261224a"></script>
+  <script src="config.js?v=20261224b"></script>
+  <script src="site.js?v=20261224b"></script>
 </body>
 </html>

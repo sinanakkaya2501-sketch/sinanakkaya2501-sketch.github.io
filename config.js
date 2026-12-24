@@ -40,8 +40,12 @@ window.STORE_LINKS = {
 */
 window.SHOP = {
   whatsapp: "905307680705",
+  // Açılışta çıkan paket penceresi. goster: false yaparsan kapanır.
+  paket: { goster: true, ad: "4 oyun yayıncı paketi", fiyat: "800 TL" },
   products: {
     dusmesakin: { ad: "Düşme Sakın!", satista: true, fiyat: "249 TL" },
     konak: { ad: "Karanlık Konak", satista: true, fiyat: "249 TL" },
+    kelime: { ad: "Kelime Avı", satista: true, fiyat: "249 TL" },
+    halay: { ad: "Halay", satista: true, fiyat: "249 TL" },
   },
 };
