@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKK Software — işinizi kolaylaştıran küçük programlar</title>
+<meta name="description" content="Veresiye, randevu, stok, teklif ve yazılımcı araçları. Tek seferlik ödeme, internet gerektirmeden çalışır.">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="magaza.css?v=1">
+</head>
+<body>
+<header class="ust">
+  <a class="logo" href="./">AKK Software</a>
+  <nav aria-label="Site">
+    <a href="#herkes">İşletmeler için</a>
+    <a href="#yazilimci">Yazılımcılar için</a>
+    <a href="../">AKK Play Studio</a>
+  </nav>
+  <button type="button" id="sepetAc">Sepet (<span id="sepetAdet">0</span>)</button>
+</header>
+<main>
+  <section class="giris">
+    <h1>Küçük işler için programlar</h1>
+    <p>Bir kez alın, bilgisayarınızda açın. Abonelik yok, internet gerekmez, kayıtlarınız bize gelmez.</p>
+  </section>
+  <section id="herkes">
+    <h2>İşletmeler ve herkes için</h2>
+    <div class="raf" data-grup="herkes"></div>
+  </section>
+  <section id="yazilimci">
+    <h2>Yazılımcılar için</h2>
+    <div class="raf" data-grup="yazilimci"></div>
+  </section>
+  <section class="nasil">
+    <h2>Satın alınca ne olur?</h2>
+    <ol>
+      <li>Sepetinizi WhatsApp'tan gönderirsiniz.</li>
+      <li>Havale ya da EFT ile ödersiniz. IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz.</li>
+      <li>Program dosyaları en geç 24 saat içinde size gönderilir.</li>
+      <li>Dosyaya çift tıklarsınız; Chrome ya da Edge'de açılır.</li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <p>AKK Play Studio · +90 530 768 07 05 · <a href="mailto:contact.sinanakkaya@gmail.com">contact.sinanakkaya@gmail.com</a></p>
+  <p><a href="../software-satis.html">Mesafeli satış, teslimat ve iade koşulları</a> · <a href="../software-gizlilik.html">Gizlilik</a></p>
+</footer>
+
+<dialog id="sepet" aria-labelledby="sepetBaslik">
+  <div class="sepet-bas"><h2 id="sepetBaslik">Sepet</h2><button type="button" id="sepetKapat" aria-label="Kapat">×</button></div>
+  <ul id="sepetListe"></ul>
+  <p class="toplam">Toplam <b id="sepetToplam">0 TL</b></p>
+  <label class="onay"><input type="checkbox" id="onay"><span><a href="../software-satis.html" target="_blank" rel="noopener">Satış sözleşmesini</a> okudum. Programların hemen teslim edilmesini istiyorum; teslimden sonra cayma hakkımın olmayacağını ve ücret iadesi yapılmayacağını kabul ediyorum.</span></label>
+  <button type="button" id="siparis" disabled>Siparişi WhatsApp'tan gönder</button>
+</dialog>
+
+<script src="katalog.js?v=3"></script>
+<script src="magaza.js?v=1"></script>
+</body>
+</html>
