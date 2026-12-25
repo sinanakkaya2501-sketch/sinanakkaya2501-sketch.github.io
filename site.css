@@ -280,3 +280,10 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .yazilim-git { display: inline-block; margin-top: 16px; background: var(--sun); color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) { .yazilim-pencere[open] { animation: yazilim-gel .45s var(--ease); } @keyframes yazilim-gel { from { opacity: 0; transform: translateY(30px) scale(.94); } } }
 @media (max-width: 640px) { .top nav .nav-yazilim { display: none; } }
+.shop--yaris { background: #150d36; color: #f6f3ff; }
+.shop.shop--yaris h2, .shop--yaris h3 { color: #ffd166; }
+.shop--yaris a { color: inherit; }
+.shop--yaris .btn--ink { background: #ffd166; color: #241a4a; }
+.yaris-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+.yaris-izgara .yaris-kart { min-width: 0; }
+.yaris-kart img { width: 100%; height: auto; border-radius: 22px; }

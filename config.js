@@ -47,5 +47,8 @@ window.SHOP = {
     konak: { ad: "Karanlık Konak", satista: true, fiyat: "249 TL" },
     kelime: { ad: "Kelime Avı", satista: true, fiyat: "249 TL" },
     halay: { ad: "Halay", satista: true, fiyat: "249 TL" },
+    meydan: { ad: "Meydan Yarışı", satista: true, fiyat: "249 TL" },
+    taraftar: { ad: "Taraftar Yarışı", satista: true, fiyat: "249 TL" },
+    memleket: { ad: "Memleket Yarışı", satista: true, fiyat: "249 TL" },
   },
 };

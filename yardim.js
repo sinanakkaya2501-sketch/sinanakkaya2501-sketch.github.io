@@ -9,6 +9,9 @@
     konak: { ad: "Karanlık Konak", fiyat: "249 TL", bolum: "konak", tanim: "İzleyicilerin yorum ve hediyeleriyle ilerleyen korku oyunu." },
     kelime: { ad: "Kelime Avı", fiyat: "249 TL", bolum: "kelime", tanim: "Gizli kelimeyi yoruma ilk yazan puanı alır." },
     halay: { ad: "Halay", fiyat: "249 TL", bolum: "halay", tanim: "KATIL yazan halaya girer; damat ve gelin hediyeyle belli olur." },
+    meydan: { ad: "Meydan Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "Partiler hediyelerle yarışır." },
+    taraftar: { ad: "Taraftar Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "Takımlar hediyelerle yarışır." },
+    memleket: { ad: "Memleket Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "81 il yarışır; şehrini yazan katılır." },
     paket: { ad: "4 oyun paketi", fiyat: paket.fiyat, bolum: "kampanya", tanim: "Dört oyunun tamamı." }
   };
 
@@ -30,7 +33,7 @@
       d: Object.keys(OYUNLAR).map(function (k) { return ["oyun:" + k, OYUNLAR[k].ad + " · " + OYUNLAR[k].fiyat]; })
     };
     if (id === "kurulum") return { m: "1. Oyunun bölümünden kurulum dosyasını indirin.\n2. Windows “bilinmeyen yayıncı” derse “Ek bilgi” > “Yine de çalıştır”.\n3. Oyunu açın, lisans kodunuzu girin.\n4. Panelde TikTok kullanıcı adınızı yazıp “LIVE’a Bağlan”a basın.\nİnternet gerekir.", d: SON };
-    if (id === "kod") return { m: "Şunları kontrol edin:\n• Kod o oyuna mı ait? Düşme DS, Kelime Avı KA, Halay HL, Konak KK ile başlar.\n• Kodu boşluksuz ve eksiksiz yazdınız mı?\n• Süresi dolmuş ya da başka bilgisayarda açılmış olabilir.", d: SON };
+    if (id === "kod") return { m: "Şunları kontrol edin:\n• Kod o oyuna mı ait? Düşme DS, Kelime Avı KA, Halay HL, Meydan MY, Taraftar TY, Memleket ME, Konak KK ile başlar.\n• Kodu boşluksuz ve eksiksiz yazdınız mı?\n• Süresi dolmuş ya da başka bilgisayarda açılmış olabilir.", d: SON };
     if (id === "baglanti") return { m: "• TikTok yayınınız açık olmalı.\n• Panelde “Deneme modu” kapalı olmalı.\n• Kullanıcı adını @ olmadan, doğru yazın.\n• Kendi yorumlarınız oyuna gelmeyebilir; ikinci bir hesapla deneyin.", d: SON };
     if (id === "yetkili") return { m: "Size bir kişi yardımcı olsun. Bağlantıya dokunup sorununuzu yazın.", l: ["WhatsApp'tan yaz", wa("Merhaba, yardıma ihtiyacım var: ")], d: [["menu", "Ana menü"]] };
     return { m: "Merhaba, ben otomatik yardımcıyım. Ne yapmak istersiniz?", d: ANA };
