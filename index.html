@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261224b">
+  <link rel="stylesheet" href="site.css?v=20261225">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B3AE0'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FFD23F'/%3E%3C/svg%3E">
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8M3DXQB"></script>
@@ -90,8 +90,13 @@
   <div class="stage">
     <header class="top">
       <a class="logo" href="#" aria-label="AKK Play Studio ana sayfa"><span class="logo-mark" aria-hidden="true"></span>AKK Play Studio</a>
-      <nav aria-label="Ana menü"><a href="#oyunlar">Oyunlar</a><a href="#satis">Satın al</a><a href="#kampanya" data-kampanya>4 oyun 800 TL</a><a href="#deneme">Dene</a><a href="#studyo">Stüdyo</a><a href="software/">AKK Software</a><a href="#iletisim">İletişim</a></nav>
+      <nav aria-label="Ana menü"><a href="#oyunlar">Oyunlar</a><a href="#satis">Satın al</a><a href="#kampanya" data-kampanya>4 oyun 800 TL</a><a href="#deneme">Dene</a><a href="#studyo">Stüdyo</a><a class="nav-yazilim" href="software/">AKK Software <span>Yeni</span></a><a href="#iletisim">İletişim</a></nav>
     </header>
+    <a class="yazilim-serit" href="software/">
+      <strong>Yeni: AKK Software</strong>
+      <span>Veresiye, randevu, stok, teklif ve daha fazlası: 31 program, 29 TL'den başlıyor.</span>
+      <b>Programlara bak</b>
+    </a>
     <div class="intro">
       <h1><span><span>Oynaması kolay,</span></span> <span><span>bırakması zor oyunlar.</span></span></h1>
       <p>Telefon ve bilgisayar için oyun yapan bağımsız bir stüdyoyuz. Bir kart seç, içine gir.</p>
@@ -500,6 +505,15 @@
     <a class="next w-kivilcim" href="#kivilcim"><span>Sıradaki oyun</span><b>Kıvılcım</b></a>
   </dialog>
 
+  <dialog id="yazilim-pencere" class="yazilim-pencere" aria-labelledby="yazilim-baslik">
+    <button type="button" class="kampanya-kapat" aria-label="Kapat">×</button>
+    <p class="kampanya-ust">AKK Software açıldı</p>
+    <h2 id="yazilim-baslik">İşinizi kolaylaştıran 31 program</h2>
+    <ul><li>Veresiye defteri</li><li>Randevu</li><li>Stok</li><li>Teklif</li><li>Puantaj</li><li>Servis takip</li><li>Kâr hesabı</li><li>Kod araçları</li></ul>
+    <p class="yazilim-fiyat"><strong>29 TL</strong>'den başlayan tek seferlik ödeme. Abonelik yok.</p>
+    <a class="btn yazilim-git" href="software/">Programlara bak</a>
+  </dialog>
+
   <dialog id="kampanya" class="kampanya" aria-labelledby="kampanya-baslik">
     <button type="button" class="kampanya-kapat" aria-label="Kapat">×</button>
     <p class="kampanya-ust">Yayıncı paketi</p>
@@ -512,7 +526,7 @@
 
   <div class="toast" role="status" aria-live="polite" popover="manual"></div>
   <script src="config.js?v=20261224b"></script>
-  <script src="site.js?v=20261224b"></script>
+  <script src="site.js?v=20261225"></script>
   <script src="yardim.js?v=20261225"></script>
 </body>
 </html>

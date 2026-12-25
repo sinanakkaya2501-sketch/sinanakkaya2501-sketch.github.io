@@ -197,5 +197,365 @@ window.KATALOG = [
    "İşlem",
    "Çıktı"
   ]
+ },
+ {
+  "kod": "servis",
+  "ad": "Servis Takip",
+  "grup": "herkes",
+  "fiyat": 79,
+  "kime": "Telefon, bilgisayar, beyaz eşya tamircisi",
+  "tanim": "Hangi cihaz ne durumda, ücreti ne.",
+  "ozellik": [
+   "Durum takibi",
+   "Teslime hazır listesi",
+   "Teslim edilen tutar"
+  ],
+  "sutunlar": [
+   "Cihaz",
+   "Arıza",
+   "Durum"
+  ]
+ },
+ {
+  "kod": "siparis",
+  "ad": "Sipariş Takip",
+  "grup": "herkes",
+  "fiyat": 69,
+  "kime": "İnternetten satış yapanlar, atölyeler",
+  "tanim": "Sipariş kaçmasın, kargo karışmasın.",
+  "ozellik": [
+   "Geciken sipariş uyarısı",
+   "Kargo notu",
+   "Aylık satış toplamı"
+  ],
+  "sutunlar": [
+   "Ürün",
+   "Tutar",
+   "Durum"
+  ]
+ },
+ {
+  "kod": "puantaj",
+  "ad": "Personel Puantaj",
+  "grup": "herkes",
+  "fiyat": 79,
+  "kime": "Çalışanı olan küçük işletme",
+  "tanim": "Kim geldi, kaç mesai, ne avans aldı.",
+  "ozellik": [
+   "Gün ve yarım gün",
+   "Fazla mesai saati",
+   "Avans toplamı"
+  ],
+  "sutunlar": [
+   "Çalışan",
+   "Durum",
+   "Avans"
+  ]
+ },
+ {
+  "kod": "bakim",
+  "ad": "Araç Bakım Defteri",
+  "grup": "herkes",
+  "fiyat": 49,
+  "kime": "Araç sahipleri, küçük filolar",
+  "tanim": "Sıradaki bakımı unutmayın.",
+  "ozellik": [
+   "Plaka bazında kayıt",
+   "Zamanı gelen uyarısı",
+   "Toplam masraf"
+  ],
+  "sutunlar": [
+   "Plaka",
+   "İşlem",
+   "Sonraki"
+  ]
+ },
+ {
+  "kod": "odeme",
+  "ad": "Ödeme Hatırlatıcı",
+  "grup": "herkes",
+  "fiyat": 39,
+  "kime": "Fatura ve taksit takip edenler",
+  "tanim": "Son ödeme günü gözünüzden kaçmasın.",
+  "ozellik": [
+   "Günü geçen kırmızı",
+   "Bekleyen toplam",
+   "Aylık görünüm"
+  ],
+  "sutunlar": [
+   "Son gün",
+   "Ödeme",
+   "Tutar"
+  ]
+ },
+ {
+  "kod": "ders",
+  "ad": "Özel Ders Takip",
+  "grup": "herkes",
+  "fiyat": 49,
+  "kime": "Özel ders veren öğretmenler",
+  "tanim": "Ders saati ve alacak tek yerde.",
+  "ozellik": [
+   "Aylık ders saati",
+   "Ödenmeyen dersler",
+   "Tahsilat toplamı"
+  ],
+  "sutunlar": [
+   "Öğrenci",
+   "Süre",
+   "Ödeme"
+  ]
+ },
+ {
+  "kod": "gorev",
+  "ad": "Görev Listesi",
+  "grup": "herkes",
+  "fiyat": 29,
+  "kime": "Ekipler ve kişisel planlama",
+  "tanim": "Kim, neyi, ne zamana kadar.",
+  "ozellik": [
+   "Öncelik ve sorumlu",
+   "Geciken uyarısı",
+   "Biten görevler"
+  ],
+  "sutunlar": [
+   "Görev",
+   "Sorumlu",
+   "Son tarih"
+  ]
+ },
+ {
+  "kod": "emanet",
+  "ad": "Emanet ve Kiralama Takip",
+  "grup": "herkes",
+  "fiyat": 59,
+  "kime": "Kiralama yapan esnaf, atölye",
+  "tanim": "Hangi eşya kimde.",
+  "ozellik": [
+   "İade tarihi uyarısı",
+   "Telefon ve ücret",
+   "Dışarıdakiler listesi"
+  ],
+  "sutunlar": [
+   "Eşya",
+   "Kimde",
+   "İade"
+  ]
+ },
+ {
+  "kod": "etiket",
+  "ad": "Fiyat Etiketi Yazdırıcı",
+  "grup": "herkes",
+  "fiyat": 39,
+  "kime": "Market, butik, pazar tezgâhı",
+  "tanim": "Listeyi yapıştırın, etiketleri basın.",
+  "ozellik": [
+   "Toplu etiket",
+   "A4 yazdırma",
+   "Liste hatırlanır"
+  ],
+  "sutunlar": [
+   "Ürün",
+   "Fiyat",
+   "Etiket"
+  ]
+ },
+ {
+  "kod": "fiyat",
+  "ad": "Satış Fiyatı Hesaplayıcı",
+  "grup": "herkes",
+  "fiyat": 49,
+  "kime": "Pazaryeri ve dükkân satıcısı",
+  "tanim": "Komisyon ve KDV sonrası zarar etmeyin.",
+  "ozellik": [
+   "Komisyon dahil fiyat",
+   "KDV ayrımı",
+   "Net kâr"
+  ],
+  "sutunlar": [
+   "Maliyet",
+   "Komisyon",
+   "Satış"
+  ]
+ },
+ {
+  "kod": "renk",
+  "ad": "Renk ve Kontrast Aracı",
+  "grup": "yazilimci",
+  "fiyat": 29,
+  "kime": "Arayüz geliştiriciler, tasarımcılar",
+  "tanim": "Renk çevirin, okunurluğu ölçün.",
+  "ozellik": [
+   "HEX, RGB, HSL",
+   "WCAG kontrast oranı",
+   "Canlı örnek"
+  ],
+  "sutunlar": [
+   "HEX",
+   "HSL",
+   "Kontrast"
+  ]
+ },
+ {
+  "kod": "metin",
+  "ad": "Metin Araçları",
+  "grup": "yazilimci",
+  "fiyat": 29,
+  "kime": "İsimlendirme ve liste temizliği",
+  "tanim": "camelCase, slug, sıralama tek tıkla.",
+  "ozellik": [
+   "Harf biçimi dönüştürme",
+   "Tekrar silme ve sıralama",
+   "Sayım"
+  ],
+  "sutunlar": [
+   "Metin",
+   "Biçim",
+   "Sonuç"
+  ]
+ },
+ {
+  "kod": "csvjson",
+  "ad": "CSV ve JSON Çevirici",
+  "grup": "yazilimci",
+  "fiyat": 39,
+  "kime": "Veri taşıyan geliştiriciler",
+  "tanim": "Excel listesi ile JSON arasında geçiş.",
+  "ozellik": [
+   "Ayıracı kendisi bulur",
+   "Tırnaklı alanlar",
+   "İki yönlü"
+  ],
+  "sutunlar": [
+   "CSV",
+   "JSON",
+   "Satır"
+  ]
+ },
+ {
+  "kod": "env",
+  "ad": ".env Karşılaştırıcı",
+  "grup": "yazilimci",
+  "fiyat": 39,
+  "kime": "Birden çok ortam yönetenler",
+  "tanim": "Eksik değişkeni yayından önce görün.",
+  "ozellik": [
+   "Eksik ve boş değişken",
+   "Değerler ekrana yazılmaz",
+   "Örnek dosya üretme"
+  ],
+  "sutunlar": [
+   "Anahtar",
+   "Durum",
+   "Ortam"
+  ]
+ },
+ {
+  "kod": "url",
+  "ad": "URL Ayrıştırıcı",
+  "grup": "yazilimci",
+  "fiyat": 29,
+  "kime": "API ve reklam bağlantısıyla çalışanlar",
+  "tanim": "Uzun adresi parçalarına ayırın.",
+  "ozellik": [
+   "Parametre listesi",
+   "İzleme kodlarını temizleme",
+   "Sunucu ve yol"
+  ],
+  "sutunlar": [
+   "Parametre",
+   "Değer",
+   "Yol"
+  ]
+ },
+ {
+  "kod": "taban",
+  "ad": "Sayı Tabanı Çevirici",
+  "grup": "yazilimci",
+  "fiyat": 29,
+  "kime": "Gömülü ve sistem yazılımcıları",
+  "tanim": "İkilik, onaltılık ve bayt boyutu.",
+  "ozellik": [
+   "Büyük sayılar",
+   "KB ve KiB",
+   "Bit sayısı"
+  ],
+  "sutunlar": [
+   "Onluk",
+   "Hex",
+   "İkilik"
+  ]
+ },
+ {
+  "kod": "cidr",
+  "ad": "IP Alt Ağ Hesaplayıcı",
+  "grup": "yazilimci",
+  "fiyat": 39,
+  "kime": "Ağ ve sunucu yöneticileri",
+  "tanim": "CIDR yazın, ağ aralığını görün.",
+  "ozellik": [
+   "Ağ ve yayın adresi",
+   "Maske",
+   "Adres sayısı"
+  ],
+  "sutunlar": [
+   "Ağ",
+   "Maske",
+   "Adet"
+  ]
+ },
+ {
+  "kod": "sahte",
+  "ad": "Test Verisi Üretici",
+  "grup": "yazilimci",
+  "fiyat": 39,
+  "kime": "Test yapan geliştiriciler",
+  "tanim": "Gerçek kişi bilgisi kullanmadan deneyin.",
+  "ozellik": [
+   "1000 kayda kadar",
+   "JSON, CSV, SQL",
+   "Türkçe adlar"
+  ],
+  "sutunlar": [
+   "Ad",
+   "Şehir",
+   "E-posta"
+  ]
+ },
+ {
+  "kod": "markdown",
+  "ad": "Markdown Önizleyici",
+  "grup": "yazilimci",
+  "fiyat": 29,
+  "kime": "Belge yazanlar",
+  "tanim": "Yazarken sonucu görün.",
+  "ozellik": [
+   "Canlı önizleme",
+   "HTML olarak indirme",
+   "Güvenli dönüştürme"
+  ],
+  "sutunlar": [
+   "Markdown",
+   "Önizleme",
+   "HTML"
+  ]
+ },
+ {
+  "kod": "sql",
+  "ad": "SQL Biçimlendirici",
+  "grup": "yazilimci",
+  "fiyat": 49,
+  "kime": "Veritabanıyla çalışanlar",
+  "tanim": "Tek satırlık sorguyu okunur yapın.",
+  "ozellik": [
+   "Satır ve girinti",
+   "Metin ve yorumlara dokunmaz",
+   "Kopyalama"
+  ],
+  "sutunlar": [
+   "SELECT",
+   "FROM",
+   "WHERE"
+  ]
  }
 ];

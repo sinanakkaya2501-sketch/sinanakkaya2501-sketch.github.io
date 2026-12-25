@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AKK Software — işinizi kolaylaştıran küçük programlar</title>
-<meta name="description" content="Veresiye, randevu, stok, teklif ve yazılımcı araçları. Tek seferlik ödeme, internet gerektirmeden çalışır.">
+<meta name="description" content="Veresiye, randevu, stok, teklif, puantaj ve yazılımcı araçları: 31 program. Tek seferlik ödeme, internet gerektirmeden çalışır.">
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Onest:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="magaza.css?v=1">
+<link rel="stylesheet" href="magaza.css?v=2">
 </head>
 <body>
 <header class="ust">
   <a class="logo" href="./">AKK Software</a>
   <nav aria-label="Site">
-    <a href="#herkes">İşletmeler için</a>
-    <a href="#yazilimci">Yazılımcılar için</a>
+    <a href="#urunler">Programlar</a>
+    <a href="#teslimat">Teslimat</a>
     <a href="../">AKK Play Studio</a>
   </nav>
   <button type="button" id="sepetAc">Sepet (<span id="sepetAdet">0</span>)</button>
@@ -22,23 +22,48 @@
   <section class="giris">
     <h1>Küçük işler için programlar</h1>
     <p>Bir kez alın, bilgisayarınızda açın. Abonelik yok, internet gerekmez, kayıtlarınız bize gelmez.</p>
+    <ul class="guven">
+      <li><b><span id="urunSayisi">31</span> program</b> işletme ve yazılımcı araçları</li>
+      <li><b>Tek ödeme</b> aylık ücret yok</li>
+      <li><b>24 saatte teslim</b> size özel indirme bağlantısı</li>
+      <li><b>WhatsApp destek</b> +90 530 768 07 05</li>
+    </ul>
   </section>
-  <section id="herkes">
-    <h2>İşletmeler ve herkes için</h2>
-    <div class="raf" data-grup="herkes"></div>
+  <section aria-labelledby="paketBaslik">
+    <h2 id="paketBaslik">Paket alın, daha az ödeyin</h2>
+    <div class="paketler" id="paketler"></div>
   </section>
-  <section id="yazilimci">
-    <h2>Yazılımcılar için</h2>
-    <div class="raf" data-grup="yazilimci"></div>
+  <section aria-labelledby="urunBaslik" id="urunler">
+    <h2 id="urunBaslik">Programlar</h2>
+    <div class="araclar">
+      <input type="search" id="ara" placeholder="Program ara: veresiye, randevu, JSON..." aria-label="Program ara">
+      <div class="cipler" role="group" aria-label="Kategori">
+        <button type="button" data-suz="hepsi" aria-pressed="true">Hepsi</button>
+        <button type="button" data-suz="herkes" aria-pressed="false">İşletme ve herkes</button>
+        <button type="button" data-suz="yazilimci" aria-pressed="false">Yazılımcı</button>
+        <button type="button" data-suz="favori" aria-pressed="false">Favorilerim (<span id="favAdet">0</span>)</button>
+      </div>
+      <label class="sirala">Sırala <select id="sirala"><option value="">Önerilen</option><option value="artan">Fiyat: düşükten yükseğe</option><option value="azalan">Fiyat: yüksekten düşüğe</option><option value="ad">Ada göre</option></select></label>
+    </div>
+    <p id="sonuc" class="sonuc" role="status"></p>
+    <div class="raf" id="raf"></div>
   </section>
-  <section class="nasil">
-    <h2>Satın alınca ne olur?</h2>
+  <section class="nasil" id="teslimat">
+    <h2>Programı nasıl alırsınız?</h2>
     <ol>
-      <li>Sepetinizi WhatsApp'tan gönderirsiniz.</li>
-      <li>Havale ya da EFT ile ödersiniz. IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz.</li>
-      <li>Program dosyaları en geç 24 saat içinde size gönderilir.</li>
-      <li>Dosyaya çift tıklarsınız; Chrome ya da Edge'de açılır.</li>
+      <li><b>Sepetinizi WhatsApp'tan gönderin.</b> Mesaj hazır gelir, sipariş numaranız içindedir.</li>
+      <li><b>Havale ya da EFT ile ödeyin.</b> IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz.</li>
+      <li><b>İndirme bağlantınız gelsin.</b> Ödeme hesaba geçince en geç 24 saat içinde size özel bağlantı göndeririz.</li>
+      <li><b>Bilgisayardan indirin.</b> Bağlantı bir kez indirme yapar. ZIP dosyasını açın, programa çift tıklayın.</li>
     </ol>
+  </section>
+  <section class="sss">
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Telefonda çalışır mı?</summary><p>Programlar bilgisayar için hazırlandı. Chrome ya da Edge ile açılır.</p></details>
+    <details><summary>İnternet gerekir mi?</summary><p>Hayır. Yalnızca indirirken gerekir; sonrasında internetsiz çalışır.</p></details>
+    <details><summary>Kayıtlarım nerede duruyor?</summary><p>Yalnızca kendi bilgisayarınızdaki tarayıcıda. Tarayıcı verilerini silerseniz kayıtlar da gider; bu yüzden "Yedek al" düğmesini kullanın.</p></details>
+    <details><summary>Bağlantı açılmadı ya da indirme yarım kaldı, ne yapacağım?</summary><p>WhatsApp'tan sipariş numaranızla yazın, yeni bağlantı gönderelim.</p></details>
+    <details><summary>İade var mı?</summary><p>Program teslim edildikten sonra iade yoktur. Ayrıntı <a href="../software-satis.html">satış koşullarında</a>.</p></details>
   </section>
 </main>
 <footer>
@@ -49,12 +74,15 @@
 <dialog id="sepet" aria-labelledby="sepetBaslik">
   <div class="sepet-bas"><h2 id="sepetBaslik">Sepet</h2><button type="button" id="sepetKapat" aria-label="Kapat">×</button></div>
   <ul id="sepetListe"></ul>
+  <p id="oneri" class="oneri" hidden></p>
   <p class="toplam">Toplam <b id="sepetToplam">0 TL</b></p>
   <label class="onay"><input type="checkbox" id="onay"><span><a href="../software-satis.html" target="_blank" rel="noopener">Satış sözleşmesini</a> okudum. Programların hemen teslim edilmesini istiyorum; teslimden sonra cayma hakkımın olmayacağını ve ücret iadesi yapılmayacağını kabul ediyorum.</span></label>
   <button type="button" id="siparis" disabled>Siparişi WhatsApp'tan gönder</button>
 </dialog>
 
-<script src="katalog.js?v=3"></script>
-<script src="magaza.js?v=1"></script>
+<dialog id="detay" aria-labelledby="detayBaslik"></dialog>
+
+<script src="katalog.js?v=4"></script>
+<script src="magaza.js?v=2"></script>
 </body>
 </html>

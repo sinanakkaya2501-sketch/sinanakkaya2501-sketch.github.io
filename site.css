@@ -264,3 +264,19 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .kampanya-al { display: inline-block; margin-top: 18px; }
 .kampanya-kucuk { font-size: .85rem; margin-top: 14px; }
 .kampanya-kapat { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 2rem; cursor: pointer; }
+
+/* ---- AKK Software duyurusu ---- */
+.top nav .nav-yazilim span { margin-left: 4px; padding: 2px 7px; border-radius: 99px; background: var(--sun); font-size: .72rem; font-weight: 800; }
+.yazilim-serit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 18px; padding: 14px 20px; border-radius: 18px; background: var(--ink); color: var(--white); text-decoration: none; }
+.yazilim-serit strong { font: 900 1.5rem/1.1 var(--display); color: var(--sun); }
+.yazilim-serit span { flex: 1 1 260px; }
+.yazilim-serit b { padding: 9px 18px; border-radius: 99px; background: var(--sun); color: var(--ink); }
+.yazilim-pencere { margin: auto; width: min(92vw, 470px); border: 0; border-radius: 28px; padding: 34px 26px 26px; text-align: center; background: var(--ink); color: var(--white); }
+.yazilim-pencere::backdrop { background: rgb(14 17 71 / .7); }
+.yazilim-pencere h2 { font: 900 2.3rem/1.02 var(--display); color: var(--sun); }
+.yazilim-pencere ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0; padding: 0; list-style: none; }
+.yazilim-pencere li { padding: 5px 12px; border-radius: 8px; background: var(--white); color: var(--ink); font-size: .9rem; font-weight: 600; }
+.yazilim-fiyat strong { font: 900 2.2rem var(--display); color: var(--sun); }
+.yazilim-git { display: inline-block; margin-top: 16px; background: var(--sun); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .yazilim-pencere[open] { animation: yazilim-gel .45s var(--ease); } @keyframes yazilim-gel { from { opacity: 0; transform: translateY(30px) scale(.94); } } }
+@media (max-width: 640px) { .top nav .nav-yazilim { display: none; } }

@@ -59,6 +59,15 @@
     chatSeen.observe(chat);
   }
 
+  /* AKK Software penceresi: oturumda bir kez */
+  var yazilim = $("#yazilim-pencere"), yazilimAcilacak = false;
+  if (yazilim) {
+    $(".kampanya-kapat", yazilim).addEventListener("click", function () { yazilim.close(); });
+    yazilim.addEventListener("click", function (e) { if (e.target === yazilim) yazilim.close(); });
+    try { yazilimAcilacak = !location.hash && sessionStorage.getItem("yazilim") !== "1"; if (yazilimAcilacak) sessionStorage.setItem("yazilim", "1"); } catch (e) {}
+    if (yazilimAcilacak) setTimeout(function () { yazilim.showModal(); }, 900);
+  }
+
   /* 4 oyun paketi: oturumda bir kez kendiliğinden açılır, menüden yine açılabilir */
   var kampanya = $("#kampanya"), paket = shop.paket || {};
   if (kampanya && paket.goster && phone) {
@@ -70,7 +79,9 @@
     $$("[data-kampanya]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); goster(); }); });
     var gordu = false;
     try { gordu = sessionStorage.getItem("kampanya") === "1"; sessionStorage.setItem("kampanya", "1"); } catch (e) {}
-    if (!gordu && !location.hash) setTimeout(goster, 1200);
+    // Aynı ziyarette iki pencere üst üste gelmesin: önce yazılım penceresi, paket sonraki açılışta.
+    if (!gordu && !location.hash && !yazilimAcilacak) setTimeout(goster, 1200);
+    else if (yazilimAcilacak) try { sessionStorage.removeItem("kampanya"); } catch (e) {}
   }
 
   /* Kartlar */
