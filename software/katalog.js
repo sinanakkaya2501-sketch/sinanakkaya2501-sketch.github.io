@@ -8,9 +8,11 @@ window.KATALOG = [
   "kime": "Bakkal, market, küçük esnaf",
   "tanim": "Kimin ne kadar borcu kaldığını tek bakışta görün.",
   "ozellik": [
-   "Kişi bazında kalan borç",
-   "Borç ve ödeme kaydı",
-   "Toplam alacak özeti"
+   "Müşteri kartları ve kalan borç",
+   "WhatsApp'tan borç hatırlatma",
+   "Fiş ve hesap dökümü yazdırma",
+   "Aylık raporlar",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Kişi",
@@ -26,9 +28,11 @@ window.KATALOG = [
   "kime": "Esnaf, serbest çalışan, ev bütçesi",
   "tanim": "Bu ay ne girdi, ne çıktı, ne kaldı.",
   "ozellik": [
-   "Aylık gelir ve gider",
-   "Kategori ile kayıt",
-   "Excel'e aktarma"
+   "Kategori ve ödeme yöntemi",
+   "Aylık gelir gider grafiği",
+   "Tarih ve tür filtreleri",
+   "Fiş yazdırma",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Tarih",
@@ -44,9 +48,11 @@ window.KATALOG = [
   "kime": "Berber, güzellik salonu, klinik, özel ders",
   "tanim": "Aynı saate iki kişi yazmayın.",
   "ozellik": [
-   "Saat çakışma uyarısı",
-   "Geldi / gelmedi takibi",
-   "Günlük liste yazdırma"
+   "Haftalık takvim",
+   "WhatsApp randevu hatırlatma",
+   "Personel ve ücret takibi",
+   "Müşteri geçmişi ve raporlar",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Saat",
@@ -62,9 +68,11 @@ window.KATALOG = [
   "kime": "Dükkân ve küçük depo",
   "tanim": "Azalan ürünü raf boşalmadan görün.",
   "ozellik": [
-   "Azalan ürün uyarısı",
-   "Alış, satış, kâr",
-   "Stok değeri toplamı"
+   "Tek tıkla stok giriş ve çıkışı",
+   "Hareket geçmişi",
+   "Azalan ürün sipariş listesi",
+   "Kategori, tedarikçi ve raporlar",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Ürün",
@@ -80,9 +88,11 @@ window.KATALOG = [
   "kime": "Usta, ajans, küçük firma",
   "tanim": "Kalemleri yazın, KDV'li teklifi PDF alın.",
   "ozellik": [
-   "Otomatik toplam ve KDV",
-   "PDF olarak kaydetme",
-   "Firma bilgisi hatırlanır"
+   "Numaralı teklif arşivi",
+   "Onay durumu ve toplamlar",
+   "İndirim ve KDV, PDF çıktısı",
+   "WhatsApp'tan gönderme",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Hizmet",
@@ -98,9 +108,11 @@ window.KATALOG = [
   "kime": "Apartman yöneticisi, kurs, dernek",
   "tanim": "Kim ödedi, kim gecikti.",
   "ozellik": [
-   "Dönem bazında aidat",
-   "Gecikenler kırmızı",
-   "Toplanan ve bekleyen"
+   "Tek tıkla herkese dönem borcu",
+   "Borç durumu kartları",
+   "WhatsApp hatırlatma",
+   "Makbuz ve döküm yazdırma",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Daire",
@@ -206,9 +218,11 @@ window.KATALOG = [
   "kime": "Telefon, bilgisayar, beyaz eşya tamircisi",
   "tanim": "Hangi cihaz ne durumda, ücreti ne.",
   "ozellik": [
-   "Durum takibi",
-   "Teslime hazır listesi",
-   "Teslim edilen tutar"
+   "Cihaz, seri no ve teknisyen",
+   "Hazır olunca WhatsApp mesajı",
+   "Servis fişi yazdırma",
+   "Müşteri geçmişi ve raporlar",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Cihaz",
@@ -224,9 +238,11 @@ window.KATALOG = [
   "kime": "İnternetten satış yapanlar, atölyeler",
   "tanim": "Sipariş kaçmasın, kargo karışmasın.",
   "ozellik": [
-   "Geciken sipariş uyarısı",
-   "Kargo notu",
-   "Aylık satış toplamı"
+   "Satış kanalı ve adres",
+   "Müşteri kartları",
+   "Sipariş fişi",
+   "Aylık satış raporu",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Ürün",
@@ -242,9 +258,11 @@ window.KATALOG = [
   "kime": "Çalışanı olan küçük işletme",
   "tanim": "Kim geldi, kaç mesai, ne avans aldı.",
   "ozellik": [
-   "Gün ve yarım gün",
-   "Fazla mesai saati",
-   "Avans toplamı"
+   "Aylık puantaj tablosu",
+   "Mesai ve avans toplamları",
+   "Çalışan kartları",
+   "Yazdırma ve Excel",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Çalışan",
@@ -260,9 +278,11 @@ window.KATALOG = [
   "kime": "Araç sahipleri, küçük filolar",
   "tanim": "Sıradaki bakımı unutmayın.",
   "ozellik": [
-   "Plaka bazında kayıt",
-   "Zamanı gelen uyarısı",
-   "Toplam masraf"
+   "Araç kartları",
+   "Sonraki bakım uyarısı",
+   "Bakım fişi",
+   "Masraf raporları",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Plaka",
@@ -278,9 +298,11 @@ window.KATALOG = [
   "kime": "Fatura ve taksit takip edenler",
   "tanim": "Son ödeme günü gözünüzden kaçmasın.",
   "ozellik": [
-   "Günü geçen kırmızı",
-   "Bekleyen toplam",
-   "Aylık görünüm"
+   "Ödeyince gelecek aya otomatik açma",
+   "Günü geçen uyarısı",
+   "Kategori raporları",
+   "Excel'e aktarma",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Son gün",
@@ -296,9 +318,11 @@ window.KATALOG = [
   "kime": "Özel ders veren öğretmenler",
   "tanim": "Ders saati ve alacak tek yerde.",
   "ozellik": [
-   "Aylık ders saati",
-   "Ödenmeyen dersler",
-   "Tahsilat toplamı"
+   "Öğrenci kartları ve bekleyen ücret",
+   "WhatsApp hatırlatma",
+   "Makbuz ve döküm",
+   "Aylık raporlar",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Öğrenci",
@@ -314,9 +338,11 @@ window.KATALOG = [
   "kime": "Ekipler ve kişisel planlama",
   "tanim": "Kim, neyi, ne zamana kadar.",
   "ozellik": [
-   "Öncelik ve sorumlu",
-   "Geciken uyarısı",
-   "Biten görevler"
+   "Sorumlu ve proje",
+   "Ekip kartları",
+   "Geciken görev uyarısı",
+   "Durumu tablodan değiştirme",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Görev",
@@ -332,9 +358,11 @@ window.KATALOG = [
   "kime": "Kiralama yapan esnaf, atölye",
   "tanim": "Hangi eşya kimde.",
   "ozellik": [
-   "İade tarihi uyarısı",
-   "Telefon ve ücret",
-   "Dışarıdakiler listesi"
+   "Depozito ve ücret",
+   "WhatsApp iade hatırlatma",
+   "Teslim fişi",
+   "Geciken uyarısı",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Eşya",
@@ -350,9 +378,11 @@ window.KATALOG = [
   "kime": "Market, butik, pazar tezgâhı",
   "tanim": "Listeyi yapıştırın, etiketleri basın.",
   "ozellik": [
-   "Toplu etiket",
-   "A4 yazdırma",
-   "Liste hatırlanır"
+   "Üç etiket boyu",
+   "Eski fiyat ve çoklu etiket",
+   "Excel (CSV) dosyasından alma",
+   "Toplu yazdırma",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Ürün",
@@ -368,9 +398,11 @@ window.KATALOG = [
   "kime": "Pazaryeri ve dükkân satıcısı",
   "tanim": "Komisyon ve KDV sonrası zarar etmeyin.",
   "ozellik": [
-   "Komisyon dahil fiyat",
-   "KDV ayrımı",
-   "Net kâr"
+   "Komisyon ve KDV dahil hesap",
+   "Ürün listesi kaydetme",
+   "Excel'e aktarma",
+   "Kâr görünümü",
+   "Windows EXE ve HTML sürümü"
   ],
   "sutunlar": [
    "Maliyet",
