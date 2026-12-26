@@ -231,6 +231,6 @@
   }
 
   $("#copy").addEventListener("click", function () {
-    navigator.clipboard.writeText("contact.sinanakkaya@gmail.com").then(function () { say("Adres kopyalandı."); }, function () { say("Kopyalanamadı. Adresi seçip elle kopyala."); });
+    navigator.clipboard.writeText("destek@akkplaystudio.com.tr").then(function () { say("Adres kopyalandı."); }, function () { say("Kopyalanamadı. Adresi seçip elle kopyala."); });
   });
 })();
