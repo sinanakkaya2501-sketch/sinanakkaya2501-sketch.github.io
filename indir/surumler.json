@@ -1,0 +1,26 @@
+{
+ "dusmesakin": {
+  "version": "0.3.1",
+  "sha256": "4bd04ab0f226506f4744e429e4edf99a5a0d71d2cd76481a8c6579980c48bd35"
+ },
+ "kelimeavi": {
+  "version": "0.3.1",
+  "sha256": "ac0088fe00b0c54e0e35f4905040ed947607b7ee8d43e39a28f47794782162fc"
+ },
+ "halay": {
+  "version": "0.4.1",
+  "sha256": "bb96892e6f7c8e21965b8f23edfa2cb32e0efc8f00cacb49020aa168c137c202"
+ },
+ "siyaset": {
+  "version": "0.3.1",
+  "sha256": "7009ba2a82c763e582b54907049a3251000a3112133036a0071144a9e71fb520"
+ },
+ "lig": {
+  "version": "0.3.1",
+  "sha256": "fc0612da874b275b00b4dfffedaa7b6046e158268fee377b2e05e0950dfcb910"
+ },
+ "memleket": {
+  "version": "0.3.1",
+  "sha256": "b4634f20efb19a6f73334551e8ee5070f0317815449526227b44bdb204eeba62"
+ }
+}
