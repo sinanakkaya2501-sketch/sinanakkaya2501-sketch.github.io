@@ -5,7 +5,7 @@ window.KATALOG = [
   "ad": "AKK Kasa",
   "grup": "herkes",
   "kategori": "satis",
-  "fiyat": 149,
+  "fiyat": 249,
   "kime": "Market, bakkal, büfe, kafe, kırtasiye, butik",
   "tanim": "Barkod okutun, parayı alın, stok kendiliğinden düşsün.",
   "ozellik": [
