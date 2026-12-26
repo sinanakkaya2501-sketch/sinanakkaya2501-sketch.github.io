@@ -10,13 +10,16 @@ window.KATALOG = [
   "tanim": "Barkod okutun, parayı alın, stok kendiliğinden düşsün.",
   "ozellik": [
    "Barkod okuyucu ve dokunmatik satış ekranı",
+   "Hazır ürün görselleri ya da kendi fotoğraflarınız",
    "Kasiyer girişi: herkese ayrı PIN ve yetki",
    "Vardiya açma, kapama ve kasa farkı",
+   "Para çekmecesini kendiliğinden açar, para üstünü büyük gösterir",
+   "Windows açılınca kendiliğinden tam ekran açılır",
    "Satıştan düşen stok, azalan ürün uyarısı",
    "Nakit, kart, bölüştürme ve veresiye",
    "İade, indirim, satış bekletme",
    "Tartılı ürün ve terazi barkodu",
-   "58 ve 80 mm bilgi fişi",
+   "58 ve 80 mm bilgi fişi: önizleme, logo ve tekrar basma",
    "Kasiyer, ürün, saat ve kâr raporları",
    "Windows EXE ve HTML sürümü"
   ],
