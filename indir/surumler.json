@@ -12,15 +12,15 @@
   "sha256": "bb96892e6f7c8e21965b8f23edfa2cb32e0efc8f00cacb49020aa168c137c202"
  },
  "siyaset": {
-  "version": "0.3.1",
-  "sha256": "7009ba2a82c763e582b54907049a3251000a3112133036a0071144a9e71fb520"
+  "version": "0.3.2",
+  "sha256": "81d61ec195058348f0ba339e20dc76916012a62fa86575443ec6e4073be7ecf2"
  },
  "lig": {
-  "version": "0.3.1",
-  "sha256": "fc0612da874b275b00b4dfffedaa7b6046e158268fee377b2e05e0950dfcb910"
+  "version": "0.3.2",
+  "sha256": "30d2b9d0c624d299b7da2ec98d1188e16ba62b56f6b566a116375b6ec4ddf77f"
  },
  "memleket": {
-  "version": "0.3.1",
-  "sha256": "b4634f20efb19a6f73334551e8ee5070f0317815449526227b44bdb204eeba62"
+  "version": "0.3.2",
+  "sha256": "65fb7d5eb59688e5e9bf120a94ef6a8719e841e3a696c8f7ebd68e1c696634f0"
  }
 }
