@@ -10,7 +10,7 @@
   ];
   const KATEGORILER = [["satis", "Satış ve kasa"], ["musteri", "Müşteri ve randevu"], ["ekip", "Ekip ve ödemeler"], ["veri", "Veri ve metin araçları"], ["kod", "Yazılımcı araçları"]];
   const FIYATLAR = [["", "Hepsi", 0, 1e9], ["a", "40 TL altı", 0, 39.99], ["b", "40 - 70 TL", 40, 70], ["c", "70 TL üstü", 70.01, 1e9]];
-  const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]], davetiye: [["davetiye", "Düğün davetiyesi"], ["davetiye-2", "Sünnet davetiyesi"], ["davetiye-3", "İftar daveti"]] };
+  const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-5", "Otomatik ürün ekleme"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]], davetiye: [["davetiye", "Düğün davetiyesi"], ["davetiye-2", "Sünnet davetiyesi"], ["davetiye-3", "İftar daveti"]] };
   const DURUM = { bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
 
   const $ = (s) => document.querySelector(s);
@@ -98,7 +98,7 @@
       h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, gorsel(resim, "", false)));
     return [
       h("section.vitrinler", {}, h("h1.gizli", {}, "AKK Software programları"),
-        vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "AKK Kasa barkodu okur, para üstünü hesaplar, satılanı stoktan düşer. Her kasiyer kendi PIN'iyle girer.", "pos"),
+        vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "Barkodu okutun, ürünün adı kendiliğinden gelsin. AKK Kasa para üstünü hesaplar, satılanı stoktan düşer.", "pos"),
         vitrin("davetiye", "Bilgileri yazın, davetiye hazır olsun", "AKK Davetiye düğün, kına, sünnet ve açılış için kart hazırlar. Linki WhatsApp'tan gönderirsiniz.", "davetiye")),
       h("section", {}, h("div.bas", {}, h("h2", {}, "Paketler")), h("div.paketler", {}, PAKETLER.map(paketKarti))),
       KATEGORILER.map(([k, ad]) => { const l = urunler.filter((u) => u.kategori === k); return h("section", {}, h("div.bas", {}, h("h2", {}, ad), h("a", { href: "#/k/" + k }, `${l.length} programın hepsi`)), raf(l.slice(0, 5))); }),
