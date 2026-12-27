@@ -93,10 +93,13 @@
 
   /* ---- Sayfalar ---- */
   function anasayfa() {
-    const pos = urun("pos");
+    const vitrin = (kod, baslik, yazi, resim) => h("article.vitrin." + kod, {}, h("div", {}, h("h2", {}, baslik), h("p", {}, yazi),
+      h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"))),
+      h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, gorsel(resim, "", false)));
     return [
-      h("section.vitrin", {}, h("div", {}, h("h1", {}, "Kasanız, stokunuz ve kasiyeriniz tek ekranda"), h("p", {}, "AKK Kasa barkodu okur, parayı ve para üstünü hesaplar, satılanı stoktan düşer. Her kasiyer kendi PIN'iyle girer."),
-        h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/pos" }, "Programı incele"), h("b.fiyat", {}, tl(pos.fiyat)), h("span", {}, "tek ödeme"))), h("a", { href: "#/urun/pos", tabIndex: -1, "aria-hidden": "true" }, gorsel("pos", "", false))),
+      h("section.vitrinler", {}, h("h1.gizli", {}, "AKK Software programları"),
+        vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "AKK Kasa barkodu okur, para üstünü hesaplar, satılanı stoktan düşer. Her kasiyer kendi PIN'iyle girer.", "pos"),
+        vitrin("davetiye", "Bilgileri yazın, davetiye hazır olsun", "AKK Davetiye düğün, kına, sünnet ve açılış için kart hazırlar. Linki WhatsApp'tan gönderirsiniz.", "davetiye")),
       h("section", {}, h("div.bas", {}, h("h2", {}, "Paketler")), h("div.paketler", {}, PAKETLER.map(paketKarti))),
       KATEGORILER.map(([k, ad]) => { const l = urunler.filter((u) => u.kategori === k); return h("section", {}, h("div.bas", {}, h("h2", {}, ad), h("a", { href: "#/k/" + k }, `${l.length} programın hepsi`)), raf(l.slice(0, 5))); }),
       teslimat(true),
