@@ -10,7 +10,7 @@
   ];
   const KATEGORILER = [["satis", "Satış ve kasa"], ["musteri", "Müşteri ve randevu"], ["ekip", "Ekip ve ödemeler"], ["veri", "Veri ve metin araçları"], ["kod", "Yazılımcı araçları"]];
   const FIYATLAR = [["", "Hepsi", 0, 1e9], ["a", "40 TL altı", 0, 39.99], ["b", "40 - 70 TL", 40, 70], ["c", "70 TL üstü", 70.01, 1e9]];
-  const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]] };
+  const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]], davetiye: [["davetiye", "Düğün davetiyesi"], ["davetiye-2", "Sünnet davetiyesi"], ["davetiye-3", "İftar daveti"]] };
   const DURUM = { bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
 
   const $ = (s) => document.querySelector(s);
@@ -131,7 +131,7 @@
     const buyuk = gorsel(gorseller[0][0], `${gorseller[0][1]} ekran görüntüsü`, false), altYazi = h("figcaption", {}, gorseller[0][1]);
     const kucukler = gorseller.length > 1 && h("div.kucukler", {}, gorseller.map(([g, ad], i) => h("button", { type: "button", "aria-pressed": !i, "aria-label": ad, onclick: (o) => { buyuk.src = `img/${g}.webp`; buyuk.alt = `${ad} ekran görüntüsü`; altYazi.textContent = ad; kucukler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === o.currentTarget)); } }, gorsel(g, ""))));
     const exe = !p && u.ozellik.some((o) => o.includes("EXE")), uygunPaket = !p && PAKETLER.find((x) => x.grup === u.grup);
-    const bilgi = p ? [] : [["Kimler için", u.kime], ["Çalıştığı yer", exe ? "Windows 10 ve 11 (EXE). Mac için HTML dosyası da gelir" : "Windows ve Mac: Chrome ya da Edge"], ["İnternet", "Yalnızca indirirken gerekir"], ["Kayıtlar", "Bilgisayarınızda durur, bize gelmez"], ["Ödeme", "Tek sefer, abonelik yok"], ["Dil", "Türkçe"]];
+    const bilgi = p ? [] : [["Kimler için", u.kime], ["Çalıştığı yer", exe ? "Windows 10 ve 11 (EXE). Mac için HTML dosyası da gelir" : "Windows ve Mac: Chrome ya da Edge"], ["İnternet", kod === "davetiye" ? "İndirirken ve davetli linki açarken gerekir" : "Yalnızca indirirken gerekir"], ["Kayıtlar", "Bilgisayarınızda durur, bize gelmez"], ["Ödeme", "Tek sefer, abonelik yok"], ["Dil", "Türkçe"]];
     return [p ? yol([u.ad]) : yol([kategoriAdi(u.kategori), "#/k/" + u.kategori], [u.ad]),
       h("div.detay", {}, h("figure", {}, h("div.buyuk", {}, buyuk), altYazi, kucukler),
         h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim), h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
