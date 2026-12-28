@@ -215,12 +215,19 @@
   }
   const kopyala = (metin, ne) => navigator.clipboard.writeText(metin).then(() => bildir(ne + " kopyalandı"), () => bildir("Kopyalanamadı, elle seçin"));
   const satir = (ad, deger, kopya = deger) => h("div", {}, h("dt", {}, ad), h("dd", {}, h("span", {}, deger), h("button.metin", { type: "button", onclick: () => kopyala(kopya, ad) }, "Kopyala")));
-  function odemeKutusu(s, hesap) {
-    if (!hesap) return h("p.adim", {}, "Hesap bilgisi henüz hazır değil. Biraz sonra \"Durumu yenile\"ye basın ya da WhatsApp destekten yazın.");
-    return h("div.odeme", {}, h("h3", {}, "Ödemeyi bu hesaba yapın"),
+  const secilenBanka = {};
+  function odemeKutusu(s, hesaplar) {
+    if (!hesaplar.length) return h("p.adim", {}, "Hesap bilgisi henüz hazır değil. Biraz sonra \"Durumu yenile\"ye basın ya da WhatsApp destekten yazın.");
+    const hesap = hesaplar.find((x) => x.iban === secilenBanka[s.no]) || hesaplar[0];
+    // Aynı bankadan iki hesap varsa IBAN'ın son 4 hanesiyle ayrılır.
+    const etiket = (x, i) => { const ad = x.banka || `Hesap ${i + 1}`; return hesaplar.filter((y) => y.banka === x.banka).length > 1 ? `${ad} …${x.iban.slice(-4)}` : ad; };
+    const kutu = h("div.odeme", {}, h("h3", {}, "Ödemeyi bu hesaba yapın"),
+      hesaplar.length > 1 && h("div.bankalar", { role: "group", "aria-label": "Banka seçin" }, hesaplar.map((x, i) =>
+        h("button", { type: "button", "aria-pressed": String(x === hesap), onclick: () => { secilenBanka[s.no] = x.iban; const yeni = odemeKutusu(s, hesaplar); kutu.replaceWith(yeni); yeni.querySelector('[aria-pressed="true"]').focus(); } }, etiket(x, i)))),
       h("dl", {}, satir("IBAN", hesap.iban.replace(/(.{4})/g, "$1 ").trim(), hesap.iban), satir("Alıcı adı", hesap.ad), hesap.banka && h("div", {}, h("dt", {}, "Banka"), h("dd", {}, hesap.banka)),
         satir("Tutar", tl(s.toplam), String(s.toplam)), satir("Açıklama", s.no)),
       h("small", {}, "Açıklama kısmına sipariş numarasını yazın. Hesap bilgisi yalnızca bu sayfada verilir; mesajla gelen başka bir IBAN'a ödeme yapmayın."));
+    return kutu;
   }
   const anahtarKutusu = (s) => h("div.anahtarlar", {}, s.anahtarlar.map((a) => h("div", {}, h("b", {}, a.ad),
     h("div.sira", {}, h("code", {}, a.anahtar), h("button.metin", { type: "button", onclick: () => kopyala(a.anahtar, "Lisans anahtarı") }, "Kopyala")),
@@ -228,14 +235,14 @@
       h("small", {}, a.bitis ? `Son gün ${new Date(a.bitis).toLocaleDateString("tr-TR")}` : a.gun === 0 ? "Süresiz" : `${a.gun || 14} gün; süre ilk girişte başlar`)))),
     h("small", {}, "Oyunu açın, bu hesabın e-postasıyla giriş yapıp anahtarı yazın. Karanlık Konak yalnızca anahtar ister."));
   function siparisler(kutu) {
-    const yenile = () => uye.cagir({ islem: "siparislerim" }).then(({ hesap, siparisler: l }) => {
+    const yenile = () => uye.cagir({ islem: "siparislerim" }).then(({ hesaplar, siparisler: l }) => {
       kutu.replaceChildren(...(l.length ? l.map((s) => {
         const [ad, renk] = DURUM[s.durum], hata = h("p.hata", { role: "alert" });
         const is = async (b, fn) => { b.disabled = true; hata.textContent = ""; try { await fn(); } catch (x) { hata.textContent = x.message; } b.disabled = false; };
         const bekliyor = s.durum === "bekliyor";
         return h("article.siparis" + (s.no === yeniSiparis ? ".yeni" : ""), {}, h("div.bas", {}, h("div", {}, h("b", {}, s.no), h("small", {}, new Date(s.olusturma).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }))), h("span.durum." + renk, {}, ad)),
           h("p", {}, s.kalemler.map((k) => k.ad).join(", "), h("b", {}, tl(s.toplam))),
-          bekliyor && odemeKutusu(s, hesap),
+          bekliyor && odemeKutusu(s, hesaplar),
           bekliyor && h("p.adim", { role: "status" }, s.odendiDedi ? "Ödeme bildiriminizi aldık. Hesabı kontrol edip en geç 24 saat içinde onaylayacağız." : "Parayı gönderince \"Ödemeyi yaptım\"a basın, bize haber gelsin."),
           s.anahtarlar.length > 0 && anahtarKutusu(s),
           s.durum === "hazir" && h("p.adim", {}, "Programları kullanacağınız bilgisayardan indirin. Paket bir kez indirilir."),
