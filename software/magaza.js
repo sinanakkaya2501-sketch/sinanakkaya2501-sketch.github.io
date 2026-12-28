@@ -95,6 +95,13 @@
     return b;
   };
   const gorsel = (kod, alt, tembel = true) => h("img", { src: `img/${kod}.webp`, alt, width: 1200, height: 750, loading: tembel ? "lazy" : "eager", decoding: "async" });
+  // Hareketli davetiyelerin videosu: sessiz, kendiliğinden döner.
+  const canliVideo = (kontrol) => {
+    const v = h("video", { src: "img/davetiye-canli.mp4", poster: "img/davetiye-canli.webp", width: 1280, height: 720, "aria-label": "Hareketli davetiye örnekleri" });
+    v.muted = v.loop = v.playsInline = true; v.controls = kontrol;
+    v.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return v;
+  };
   const kart = (u) => h("article.urun", {},
     h("a.gorsel", { href: "#/urun/" + u.kod, tabIndex: -1, "aria-hidden": "true" }, gorsel(u.kod, "")), kalp(u.kod),
     h("div.urun-ic", {}, h("h3", {}, h("a", { href: "#/urun/" + u.kod }, u.ad)), h("p", {}, u.tanim), h("b.fiyat", {}, tl(u.fiyat)), sepetDugmesi(u.kod)));
@@ -111,7 +118,7 @@
   function anasayfa() {
     const vitrin = (kod, baslik, yazi, resim) => h("article.vitrin." + kod, {}, h("div", {}, h("h2", {}, baslik), h("p", {}, yazi),
       h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"))),
-      h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, gorsel(resim, "", false)));
+      h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, kod === "davetiye" ? canliVideo(false) : gorsel(resim, "", false)));
     return [
       h("section.vitrinler", {}, h("h1.gizli", {}, "AKK Software programları"),
         vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "Barkodu okutun, ürünün adı kendiliğinden gelsin. AKK Kasa para üstünü hesaplar, satılanı stoktan düşer.", "pos"),
@@ -152,7 +159,7 @@
     const exe = !p && u.ozellik.some((o) => o.includes("EXE")), uygunPaket = !p && PAKETLER.find((x) => x.grup === u.grup);
     const bilgi = p ? [] : [["Kimler için", u.kime], ["Çalıştığı yer", exe ? "Windows 10 ve 11 (EXE). Mac için HTML dosyası da gelir" : "Windows ve Mac: Chrome ya da Edge"], ["İnternet", kod === "davetiye" ? "İndirirken ve davetli linki açarken gerekir" : "Yalnızca indirirken gerekir"], ["Kayıtlar", "Bilgisayarınızda durur, bize gelmez"], ["Ödeme", "Tek sefer, abonelik yok"], ["Dil", "Türkçe"]];
     return [p ? yol([u.ad]) : yol([kategoriAdi(u.kategori), "#/k/" + u.kategori], [u.ad]),
-      h("div.detay", {}, h("figure", {}, h("div.buyuk", {}, buyuk), altYazi, kucukler),
+      h("div.detay", {}, h("figure", {}, kod === "davetiye" && h("div.tanitim", {}, canliVideo(true), h("small", {}, "31 şablonun hepsi hareketli")), h("div.buyuk", {}, buyuk), altYazi, kucukler),
         h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim), h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
           h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), !p && kalp(kod)),
           h("ul.sozler", {}, h("li", {}, h("b", {}, "En geç 24 saatte teslim"), "Ödeme hesaba geçince indirme açılır"), h("li", {}, h("b", {}, "WhatsApp destek"), "Kurulumda takılırsanız yazın"), h("li", {}, h("b", {}, "Teslimden sonra iade yok"), h("a", { href: "../software-satis.html" }, "Satış koşulları"))),
