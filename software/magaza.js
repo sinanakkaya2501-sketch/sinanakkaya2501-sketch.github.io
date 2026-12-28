@@ -11,7 +11,16 @@
   const KATEGORILER = [["satis", "Satış ve kasa"], ["musteri", "Müşteri ve randevu"], ["ekip", "Ekip ve ödemeler"], ["veri", "Veri ve metin araçları"], ["kod", "Yazılımcı araçları"]];
   const FIYATLAR = [["", "Hepsi", 0, 1e9], ["a", "40 TL altı", 0, 39.99], ["b", "40 - 70 TL", 40, 70], ["c", "70 TL üstü", 70.01, 1e9]];
   const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-5", "Otomatik ürün ekleme"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]], davetiye: [["davetiye", "Düğün davetiyesi"], ["davetiye-2", "Sünnet davetiyesi"], ["davetiye-3", "İftar daveti"]] };
-  const DURUM = { bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
+  /* Oyunlar ana sitede tanıtılır, siparişi burada verilir. Fiyatlar sunucudaki oyunlar.js ile aynı olmalı. */
+  const OYUNLAR = [
+    ["oyun-dusmesakin", "Düşme Sakın!", "dusmesakin/yaris.jpg", "DusmeSakin"], ["oyun-konak", "Karanlık Konak", "konak/oyun.jpg", "KaranlikKonak"],
+    ["oyun-kelime", "Kelime Avı", "kelime/soru.png", "KelimeAvi"], ["oyun-halay", "Halay", "halay/halay.png", "Halay"],
+    ["oyun-meydan", "Meydan Yarışı", "yaris/siyaset.png", "MeydanYarisi"], ["oyun-taraftar", "Taraftar Yarışı", "yaris/lig.png", "TaraftarYarisi"],
+    ["oyun-memleket", "Memleket Yarışı", "yaris/memleket.png", "MemleketYarisi"],
+  ].flatMap(([temel, ad, resim, dosya]) => [["", "2 hafta", 249], ["-30", "1 ay", 400], ["-90", "3 ay", 750], ["-0", "süresiz", 1500]]
+    .map(([ek, sure, fiyat]) => ({ kod: temel + ek, temel, ad: `${ad} (${sure})`, resim, dosya, fiyat, not: `${sure === "süresiz" ? "Süresiz" : sure} lisans, 1 bilgisayar` })));
+  OYUNLAR.push({ kod: "oyun-paketi", temel: "oyun-paketi", ad: "4 oyun yayıncı paketi", resim: "halay/kalabalik.png", fiyat: 800, not: "Düşme Sakın!, Karanlık Konak, Kelime Avı, Halay", icinde: ["oyun-dusmesakin", "oyun-konak", "oyun-kelime", "oyun-halay"] });
+  const DURUM = { teslim: ["Teslim edildi", "yesil"], bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
 
   const $ = (s) => document.querySelector(s);
   const tl = (n) => n.toLocaleString("tr-TR") + " TL";
@@ -27,12 +36,13 @@
   }
   const urun = (k) => urunler.find((u) => u.kod === k);
   const paket = (k) => PAKETLER.find((p) => p.kod === k);
-  const kalem = (k) => urun(k) || paket(k);
+  const oyun = (k) => OYUNLAR.find((o) => o.kod === k);
+  const kalem = (k) => urun(k) || paket(k) || oyun(k);
   const icerik = (p) => urunler.filter((u) => !p.grup || u.grup === p.grup);
   const oku = (ad) => { try { const v = JSON.parse(localStorage.getItem(ad) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
   const sakla = (ad, v) => { try { localStorage.setItem(ad, JSON.stringify(v)); } catch { /* gizli pencere */ } };
   let sepet = [...new Set(oku("akk-sepet"))].filter(kalem), favori = oku("akk-favori").filter(urun);
-  const kapsayan = (kod) => sepet.map(paket).find((p) => p && p.kod !== kod && (icerik(p).some((u) => u.kod === kod) || (paket(kod) && !p.grup)));
+  const kapsayan = (kod) => sepet.map(oyun).find((o) => o?.icinde?.includes(kod)) || sepet.map(paket).find((p) => p && p.kod !== kod && (icerik(p).some((u) => u.kod === kod) || (paket(kod) && !p.grup)));
   const toplam = () => sepet.reduce((t, k) => t + kalem(k).fiyat, 0);
 
   let zaman;
@@ -66,6 +76,12 @@
   function ekle(kod, git) {
     if (!sepet.includes(kod) && !kapsayan(kod)) {
       const p = paket(kod);
+      // Bir oyundan tek seçenek durur: yenisi eskisinin yerine geçer.
+      const o = oyun(kod);
+      if (o) {
+        const temeller = o.icinde || [o.temel];
+        sepet = sepet.filter((k) => { const x = oyun(k); return !x || !(x.icinde || [x.temel]).some((t) => temeller.includes(t)); });
+      }
       if (p) sepet = sepet.filter((k) => !icerik(p).some((u) => u.kod === k) && !(paket(k) && !p.grup));
       sepet.push(kod); sakla("akk-sepet", sepet); ust();
       if (!git) return bildir(kalem(kod).ad + " sepete eklendi");
@@ -147,8 +163,16 @@
           h("section", {}, h("h2", {}, "Benzer programlar"), raf(urunler.filter((x) => x.kategori === u.kategori && x.kod !== kod).slice(0, 4)))]];
   }
 
-  const ONAY = "Programların hemen teslim edilmesini istiyorum; teslimden sonra cayma hakkımın olmayacağını ve ücret iadesi yapılmayacağını kabul ediyorum.";
+  const ONAY = "Programların ve lisans anahtarlarının hemen teslim edilmesini istiyorum; teslimden sonra cayma hakkımın olmayacağını ve ücret iadesi yapılmayacağını biliyor ve onaylıyorum.";
   let onayli = false;
+  const oyunAdresi = (k) => oyun(k) && "../#" + ({ "oyun-dusmesakin": "satis", "oyun-konak": "konak", "oyun-kelime": "kelime", "oyun-halay": "halay", "oyun-paketi": "satis" }[oyun(k).temel] || "yaris");
+  // Sepette ne varsa onun sözleşmesi.
+  function sozlesmeler() {
+    const sayfa = (x) => { const k = oyun(x)?.temel || x; return !oyun(x) ? "software" : k === "oyun-konak" ? "konak" : k === "oyun-kelime" ? "kelimeavi" : k === "oyun-halay" ? "halay" : k === "oyun-dusmesakin" ? "dusmesakin" : "yaris"; };
+    const adlar = { software: "Program", dusmesakin: "Düşme Sakın!", konak: "Karanlık Konak", kelimeavi: "Kelime Avı", halay: "Halay", yaris: "Yarış oyunları" };
+    const liste = [...new Set(sepet.flatMap((k) => oyun(k)?.icinde || [k]).map(sayfa))];
+    return liste.map((x, i) => [i ? ", " : "", h("a", { href: `../${x}-satis.html`, target: "_blank", rel: "noopener" }, liste.length > 1 ? `${adlar[x]} satış sözleşmesi` : "Satış sözleşmesini")]);
+  }
   function sepetSayfasi() {
     if (!sepet.length) return [h("div.bos", {}, h("h1", {}, "Sepetiniz boş"), h("p", {}, "Beğendiğiniz programları ekleyin, tek seferde alın."), h("a.dugme", { href: "#/k/hepsi" }, "Programlara bak"))];
     const cikar = (k) => { sepet = sepet.filter((x) => x !== k); sakla("akk-sepet", sepet); ciz(); };
@@ -164,18 +188,12 @@
         sepet = []; onayli = false; sakla("akk-sepet", sepet); yeniSiparis = s.no; location.hash = "#/siparislerim";
       } catch (e) { hata.textContent = e.message; siparis.disabled = false; }
     } }, eposta ? "Siparişi ver" : "Giriş yap ve sipariş ver");
-    const misafir = h("button.dugme.ikinci.genis", { type: "button", onclick: () => {
-      if (!onayli) { hata.textContent = "Devam etmek için satış sözleşmesini onaylayın."; return; }
-      const no = "AKK-" + Date.now().toString(36).slice(-6).toUpperCase();
-      const metin = `Merhaba, AKK Software siparişim (${no}):\n${sepet.map((k) => `${paket(k) ? "Paket: " : "• "}${kalem(k).ad} (${tl(kalem(k).fiyat)})`).join("\n")}\nToplam: ${tl(toplam())}\n\nSatış sözleşmesini okudum. ${ONAY}`;
-      window.open(`${WA}?text=${encodeURIComponent(metin)}`, "_blank", "noopener");
-    } }, "Üye olmadan WhatsApp'tan sipariş ver");
     return [h("h1", {}, "Sepetim"), h("div.sepet", {},
-      h("div", {}, h("ul.kalemler", {}, sepet.map((k) => h("li", {}, h("a", { href: "#/urun/" + k }, gorsel(paket(k) ? icerik(paket(k))[0].kod : k, "")), h("div", {}, h("a", { href: "#/urun/" + k }, kalem(k).ad), h("small", {}, paket(k) ? `${icerik(paket(k)).length} program` : urun(k).kime)), h("b", {}, tl(kalem(k).fiyat)), h("button.metin", { type: "button", onclick: () => cikar(k), "aria-label": `${kalem(k).ad} çıkar` }, "Çıkar")))),
+      h("div", {}, h("ul.kalemler", {}, sepet.map((k) => h("li", {}, h("a", { href: oyunAdresi(k) || "#/urun/" + k }, oyun(k) ? h("img", { src: "../assets/" + oyun(k).resim, alt: "", width: 1200, height: 750 }) : gorsel(paket(k) ? icerik(paket(k))[0].kod : k, "")), h("div", {}, h("a", { href: oyunAdresi(k) || "#/urun/" + k }, kalem(k).ad), h("small", {}, oyun(k) ? oyun(k).not : paket(k) ? `${icerik(paket(k)).length} program` : urun(k).kime)), h("b", {}, tl(kalem(k).fiyat)), h("button.metin", { type: "button", onclick: () => cikar(k), "aria-label": `${kalem(k).ad} çıkar` }, "Çıkar")))),
         uygun && h("p.oneri", {}, h("span", {}, `${uygun.ad} ${tl(uygun.fiyat)}: sepetinizden daha ucuz, ${icerik(uygun).length} program içerir.`), h("button.dugme", { type: "button", onclick: () => { ekle(uygun.kod, true); ciz(); } }, "Pakete geç"))),
       h("aside.ozet", {}, h("h2", {}, "Sipariş özeti"), h("p.toplam", {}, `${sepet.length} ürün`, h("b.fiyat", {}, tl(toplam()))),
-        h("label.onay", {}, h("input", { type: "checkbox", checked: onayli, onchange: (o) => { onayli = o.target.checked; hata.textContent = ""; } }), h("span", {}, h("a", { href: "../software-satis.html", target: "_blank", rel: "noopener" }, "Satış sözleşmesini"), " okudum. ", ONAY)),
-        hata, siparis, misafir, h("small", {}, "Ödeme havale ya da EFT ile yapılır. Bu sitede kart bilgisi istenmez.")))];
+        h("label.onay", {}, h("input", { type: "checkbox", checked: onayli, onchange: (o) => { onayli = o.target.checked; hata.textContent = ""; } }), h("span", {}, sozlesmeler(), " okudum. ", ONAY)),
+        hata, siparis, h("small", {}, "Siparişten sonra hesap bilgisi sayfada görünür. Ödeme havale ya da EFT ile yapılır; kart bilgisi istenmez.")))];
   }
 
   /* ---- Hesap ---- */
@@ -195,38 +213,57 @@
       kayit ? h("small", {}, "Yalnızca e-postanız ve siparişleriniz tutulur. ", h("a", { href: "../software-gizlilik.html", target: "_blank", rel: "noopener" }, "Gizlilik ve KVKK aydınlatma metni"))
         : h("button.metin", { type: "button", onclick: async () => { hata.textContent = iyi.textContent = ""; try { await (await uyelik()).sifirla(e.value.trim()); iyi.textContent = `${e.value.trim()} adresiyle hesap varsa sıfırlama e-postası gelir. Gelmezse yazımı ve Spam klasörünü kontrol edin.`; } catch (x) { hata.textContent = x.message; } } }, "Parolamı unuttum"))];
   }
+  const kopyala = (metin, ne) => navigator.clipboard.writeText(metin).then(() => bildir(ne + " kopyalandı"), () => bildir("Kopyalanamadı, elle seçin"));
+  const satir = (ad, deger, kopya = deger) => h("div", {}, h("dt", {}, ad), h("dd", {}, h("span", {}, deger), h("button.metin", { type: "button", onclick: () => kopyala(kopya, ad) }, "Kopyala")));
+  function odemeKutusu(s, hesap) {
+    if (!hesap) return h("p.adim", {}, "Hesap bilgisi henüz hazır değil. Biraz sonra \"Durumu yenile\"ye basın ya da WhatsApp destekten yazın.");
+    return h("div.odeme", {}, h("h3", {}, "Ödemeyi bu hesaba yapın"),
+      h("dl", {}, satir("IBAN", hesap.iban.replace(/(.{4})/g, "$1 ").trim(), hesap.iban), satir("Alıcı adı", hesap.ad), hesap.banka && h("div", {}, h("dt", {}, "Banka"), h("dd", {}, hesap.banka)),
+        satir("Tutar", tl(s.toplam), String(s.toplam)), satir("Açıklama", s.no)),
+      h("small", {}, "Açıklama kısmına sipariş numarasını yazın. Hesap bilgisi yalnızca bu sayfada verilir; mesajla gelen başka bir IBAN'a ödeme yapmayın."));
+  }
+  const anahtarKutusu = (s) => h("div.anahtarlar", {}, s.anahtarlar.map((a) => h("div", {}, h("b", {}, a.ad),
+    h("div.sira", {}, h("code", {}, a.anahtar), h("button.metin", { type: "button", onclick: () => kopyala(a.anahtar, "Lisans anahtarı") }, "Kopyala")),
+    h("div.sira", {}, h("a", { href: `../indir/${oyun(a.kod)?.dosya}-kurulum.exe`, download: "" }, "Kurulum dosyasını indir"),
+      h("small", {}, a.bitis ? `Son gün ${new Date(a.bitis).toLocaleDateString("tr-TR")}` : a.gun === 0 ? "Süresiz" : `${a.gun || 14} gün; süre ilk girişte başlar`)))),
+    h("small", {}, "Oyunu açın, bu hesabın e-postasıyla giriş yapıp anahtarı yazın. Karanlık Konak yalnızca anahtar ister."));
   function siparisler(kutu) {
-    const yenile = () => uye.cagir({ islem: "siparislerim" }).then(({ siparisler: l }) => {
+    const yenile = () => uye.cagir({ islem: "siparislerim" }).then(({ hesap, siparisler: l }) => {
       kutu.replaceChildren(...(l.length ? l.map((s) => {
         const [ad, renk] = DURUM[s.durum], hata = h("p.hata", { role: "alert" });
         const is = async (b, fn) => { b.disabled = true; hata.textContent = ""; try { await fn(); } catch (x) { hata.textContent = x.message; } b.disabled = false; };
+        const bekliyor = s.durum === "bekliyor";
         return h("article.siparis" + (s.no === yeniSiparis ? ".yeni" : ""), {}, h("div.bas", {}, h("div", {}, h("b", {}, s.no), h("small", {}, new Date(s.olusturma).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }))), h("span.durum." + renk, {}, ad)),
           h("p", {}, s.kalemler.map((k) => k.ad).join(", "), h("b", {}, tl(s.toplam))),
-          s.durum === "bekliyor" && h("p.adim", {}, "WhatsApp'tan sipariş numaranızı gönderin, ödeme bilgisini iletelim. IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz. Ödeme hesaba geçince indirme düğmesi burada açılır."),
-          s.durum === "hazir" && h("p.adim", {}, "İndirmeyi programları kullanacağınız bilgisayardan yapın. Paket bir kez indirilir."),
-          s.durum === "suresi-doldu" && h("p.adim", {}, "WhatsApp'tan sipariş numaranızla yazın, indirmeyi yeniden açalım."), hata,
-          h("div.sira", {}, s.durum === "bekliyor" && [h("a.dugme.sari", { href: `${WA}?text=${encodeURIComponent(`Merhaba, ${s.no} numaralı siparişim için ödeme bilgisi rica ediyorum. Toplam: ${tl(s.toplam)}`)}`, target: "_blank", rel: "noopener" }, "Ödeme bilgisi iste"), h("button.metin", { type: "button", onclick: (o) => confirm(`${s.no} iptal edilsin mi?`) && is(o.currentTarget, async () => { await uye.cagir({ islem: "iptal", no: s.no }); await yenile(); }) }, "Siparişi iptal et")],
+          bekliyor && odemeKutusu(s, hesap),
+          bekliyor && h("p.adim", { role: "status" }, s.odendiDedi ? "Ödeme bildiriminizi aldık. Hesabı kontrol edip en geç 24 saat içinde onaylayacağız." : "Parayı gönderince \"Ödemeyi yaptım\"a basın, bize haber gelsin."),
+          s.anahtarlar.length > 0 && anahtarKutusu(s),
+          s.durum === "hazir" && h("p.adim", {}, "Programları kullanacağınız bilgisayardan indirin. Paket bir kez indirilir."),
+          s.durum === "suresi-doldu" && h("p.adim", {}, "WhatsApp destekten sipariş numaranızla yazın, indirmeyi yeniden açalım."), hata,
+          h("div.sira", {}, bekliyor && [!s.odendiDedi && h("button.dugme.sari", { type: "button", onclick: (o) => is(o.currentTarget, async () => { await uye.cagir({ islem: "odedim", no: s.no }); await yenile(); }) }, "Ödemeyi yaptım"),
+              h("button.dugme.ikinci", { type: "button", onclick: (o) => is(o.currentTarget, yenile) }, "Durumu yenile"),
+              !s.odendiDedi && h("button.metin", { type: "button", onclick: (o) => confirm(`${s.no} iptal edilsin mi?`) && is(o.currentTarget, async () => { await uye.cagir({ islem: "iptal", no: s.no }); await yenile(); }) }, "Siparişi iptal et")],
             s.durum === "hazir" && h("button.dugme.sari", { type: "button", onclick: (o) => is(o.currentTarget, async () => { const { adres } = await uye.cagir({ islem: "indir", no: s.no }); location.href = "indir.html#" + adres.split("#")[1]; }) }, "Programları indir")));
       }) : [h("div.bos", {}, h("p", {}, "Henüz siparişiniz yok."), h("a.dugme", { href: "#/k/hepsi" }, "Programlara bak"))]));
     }).catch((x) => kutu.replaceChildren(h("p.hata", { role: "alert" }, x.message), h("button.dugme.ikinci", { type: "button", onclick: yenile }, "Yeniden dene")));
-    yenile();
+    return yenile();
   }
   function hesapSayfasi() {
     if (!uye) { uyelik().then(ciz, (x) => govde.replaceChildren(h("div.bos", {}, h("p.hata", { role: "alert" }, x.message), h("button.dugme", { type: "button", onclick: ciz }, "Yeniden dene")))); return yukleniyor(); }
     if (!eposta) return girisSayfasi();
     const kutu = h("div", {}, yukleniyor()), hata = h("p.hata", { role: "alert" });
     siparisler(kutu);
-    return [yeniSiparis && h("p.uyari.iyi", { role: "status" }, `Siparişiniz alındı: ${yeniSiparis}. Şimdi ödeme bilgisini isteyin.`), h("div.hesap", {},
+    return [yeniSiparis && h("p.uyari.iyi", { role: "status" }, `Siparişiniz alındı: ${yeniSiparis}. Ödeme bilgisi aşağıda.`), h("div.hesap", {},
       h("section", {}, h("h1", {}, "Siparişlerim"), kutu),
       h("aside.ozet", {}, h("h2", {}, "Hesabım"), h("p", {}, eposta), h("button.dugme.ikinci.genis", { type: "button", onclick: () => uye.cik() }, "Çıkış yap"),
         h("details", {}, h("summary", {}, "Hesabımı sil"), h("p", {}, "E-postanız ve ödenmemiş siparişleriniz silinir. Yasal satış kaydı kimliğiniz olmadan kalır."), hata, h("button.metin", { type: "button", onclick: async (o) => { if (!confirm("Hesabınız kalıcı olarak silinsin mi?")) return; const b = o.currentTarget; b.disabled = true; try { await uye.cagir({ islem: "hesapSil" }); await uye.cik(); bildir("Hesabınız silindi"); } catch (x) { hata.textContent = x.message; b.disabled = false; } } }, "Hesabı kalıcı olarak sil"))))];
   }
   function teslimat(kisa) {
-    const adimlar = [["Sepeti onaylayın", "Üye olarak siteden ya da üye olmadan WhatsApp'tan sipariş verin."], ["Havale ya da EFT yapın", "IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz."], ["İndirme açılsın", "Ödeme hesaba geçince en geç 24 saat içinde hesabınızda ya da size özel linkte."], ["Bilgisayara kurun", "ZIP dosyasını açın, programa çift tıklayın."]];
+    const adimlar = [["Sipariş verin", "Üye olup sepeti onaylayın; hesap bilgisi sayfada görünür."], ["Havale ya da EFT yapın", "Açıklamaya sipariş numaranızı yazıp \"Ödemeyi yaptım\"a basın."], ["İndirme açılsın", "Ödeme onaylanınca en geç 24 saat içinde Siparişlerim sayfasında."], ["Bilgisayara kurun", "ZIP dosyasını açın, programa çift tıklayın."]];
     const soru = (s, c) => h("details", {}, h("summary", {}, s), h("p", {}, c));
     return h("section.teslimat", {}, h(kisa ? "h2" : "h1", {}, "Nasıl alırsınız?"), h("ol", {}, adimlar.map(([a, b]) => h("li", {}, h("b", {}, a), b))),
       h("div.sorular", {}, soru("Telefonda çalışır mı?", "Programlar bilgisayar için hazırlandı. Windows'ta EXE ile, Mac'te Chrome ya da Edge ile açılır."), soru("Kayıtlarım nerede duruyor?", "Yalnızca kendi bilgisayarınızda. Tarayıcı verilerini silerseniz kayıtlar da gider; bu yüzden \"Yedek al\" düğmesini kullanın."),
-        soru("Windows uyarı gösterirse?", "Programlar imzasız olduğundan ilk açılışta uyarı çıkabilir. \"Ek bilgi\", sonra \"Yine de çalıştır\" deyin."), soru("İndirme yarım kaldı, ne yapacağım?", "WhatsApp'tan sipariş numaranızla yazın, indirmeyi yeniden açalım."), soru("İade var mı?", "Program teslim edildikten sonra iade yoktur. Ayrıntı satış koşullarında.")));
+        soru("Windows uyarı gösterirse?", "Programlar imzasız olduğundan ilk açılışta uyarı çıkabilir. \"Ek bilgi\", sonra \"Yine de çalıştır\" deyin."), soru("İndirme yarım kaldı, ne yapacağım?", "WhatsApp destekten sipariş numaranızla yazın, indirmeyi yeniden açalım."), soru("İade var mı?", "Program teslim edildikten sonra iade yoktur. Ayrıntı satış koşullarında.")));
   }
 
   /* ---- Yönlendirme ---- */
@@ -237,6 +274,7 @@
     else if (sayfa === "k") { baslik = kategoriAdi(deger) || "Bütün programlar"; icerikler = liste(baslik, urunler.filter((u) => deger === "hepsi" || u.kategori === deger), deger, ""); }
     else if (sayfa === "ara") { baslik = `"${deger}" için sonuçlar`; icerikler = liste(baslik, ara(deger), "", "Aramanıza uyan program yok. Başka bir sözcük deneyin."); }
     else if (sayfa === "favoriler") { baslik = "Favorilerim"; icerikler = liste(baslik, urunler.filter((u) => favori.includes(u.kod)), "", "Henüz favoriniz yok. Kartlardaki kalbe basın."); }
+    else if (sayfa === "al") { if (kalem(deger)) ekle(deger); location.replace("#/sepet"); return; }
     else if (sayfa === "sepet") { baslik = "Sepetim"; icerikler = sepetSayfasi(); }
     else if (sayfa === "hesap" || sayfa === "siparislerim") { baslik = "Hesabım"; icerikler = hesapSayfasi(); }
     else if (sayfa === "teslimat") { baslik = "Teslimat ve ödeme"; icerikler = [teslimat()]; }

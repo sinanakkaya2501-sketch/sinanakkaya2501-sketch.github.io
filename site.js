@@ -31,34 +31,22 @@
 
   /* WhatsApp ile satış: numara, fiyat ve durum config.js içinde */
   var shop = window.SHOP || {}, phone = String(shop.whatsapp || "").replace(/\D/g, "");
+  // Fiyat düğmeleri sayfada hazır durur; satışta olmayan oyunda yerlerine haber isteği gelir.
   $$(".shop-buy").forEach(function (box) {
-    var p = (shop.products || {})[box.dataset.product] || {}, btn = $(".shop-order", box), price = $(".shop-price", box);
-    $(".shop-status", box).textContent = p.satista ? "Satışta" : "Geliştiriliyor, henüz satışta değil";
-    $("span", btn).textContent = p.satista ? "WhatsApp'tan sipariş ver" : "Çıkınca haber ver";
-    if (p.fiyat) { price.textContent = p.fiyat; price.hidden = false; }
-    if (!phone) {
-      btn.setAttribute("aria-disabled", "true");
-      btn.addEventListener("click", function (e) { e.preventDefault(); say("WhatsApp hattı henüz açılmadı."); });
-      return;
-    }
-    var msg = p.satista
-      ? "Merhaba, " + p.ad + " almak istiyorum." + (p.fiyat ? " Sitede gördüğüm fiyat: " + p.fiyat + "." : "") + " Havale/EFT bilgilerini gönderir misiniz?"
-      : "Merhaba, " + p.ad + " satışa çıkınca haber verir misiniz?";
-    btn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-    btn.target = "_blank"; btn.rel = "noopener";
+    var p = (shop.products || {})[box.dataset.product] || {}, fiyatlar = $(".fiyatlar", box);
+    if (p.satista || !fiyatlar) return;
+    var a = document.createElement("a");
+    a.className = "oyun-indir"; a.textContent = "Çıkınca haber ver"; a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent("Merhaba, " + p.ad + " satışa çıkınca haber verir misiniz?");
+    fiyatlar.replaceWith(a);
+  });
+  var serit = $(".raf-serit");
+  $$("[data-kay]").forEach(function (b) {
+    b.addEventListener("click", function () { serit.scrollBy({ left: Number(b.dataset.kay) * 364 }); });
   });
   $$("[data-shop-chip]").forEach(function (chip) {
     if (((shop.products || {})[chip.dataset.shopChip] || {}).satista) chip.textContent = "Satışta";
   });
-  var chat = $(".chat");
-  if (chat && !calm.matches) {
-    chat.classList.add("wait");
-    var chatSeen = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { chat.classList.remove("wait"); chatSeen.disconnect(); }
-    }, { threshold: 0.35 });
-    chatSeen.observe(chat);
-  }
-
   /* AKK Software penceresi: oturumda bir kez */
   var yazilim = $("#yazilim-pencere"), yazilimAcilacak = false;
   if (yazilim) {
@@ -70,8 +58,7 @@
 
   /* 4 oyun paketi: oturumda bir kez kendiliğinden açılır, menüden yine açılabilir */
   var kampanya = $("#kampanya"), paket = shop.paket || {};
-  if (kampanya && paket.goster && phone) {
-    $(".kampanya-al", kampanya).href = "https://wa.me/" + phone + "?text=" + encodeURIComponent("Merhaba, " + paket.ad + " (" + paket.fiyat + ") almak istiyorum. Havale/EFT bilgilerini gönderir misiniz?");
+  if (kampanya && paket.goster) {
     var kapat = function () { kampanya.close(); };
     var goster = function () { if (!kampanya.open) kampanya.showModal(); };
     $(".kampanya-kapat", kampanya).addEventListener("click", kapat);

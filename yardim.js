@@ -5,13 +5,13 @@
   var paket = (window.SHOP || {}).paket || { fiyat: "800 TL" };
 
   var OYUNLAR = {
-    dusme: { ad: "Düşme Sakın!", fiyat: "249 TL", bolum: "satis", tanim: "İzleyiciler yorumla katılır, 3B parkurda yarışır." },
-    konak: { ad: "Karanlık Konak", fiyat: "249 TL", bolum: "konak", tanim: "İzleyicilerin yorum ve hediyeleriyle ilerleyen korku oyunu." },
-    kelime: { ad: "Kelime Avı", fiyat: "249 TL", bolum: "kelime", tanim: "Gizli kelimeyi yoruma ilk yazan puanı alır." },
-    halay: { ad: "Halay", fiyat: "249 TL", bolum: "halay", tanim: "KATIL yazan halaya girer; damat ve gelin hediyeyle belli olur." },
-    meydan: { ad: "Meydan Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "Partiler hediyelerle yarışır." },
-    taraftar: { ad: "Taraftar Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "Takımlar hediyelerle yarışır." },
-    memleket: { ad: "Memleket Yarışı", fiyat: "249 TL", bolum: "yaris", tanim: "81 il yarışır; şehrini yazan katılır." },
+    dusme: { ad: "Düşme Sakın!", fiyat: "249 TL'den", bolum: "dusmesakin", tanim: "İzleyiciler yorumla katılır, 3B parkurda yarışır." },
+    konak: { ad: "Karanlık Konak", fiyat: "249 TL'den", bolum: "konak", tanim: "İzleyicilerin yorum ve hediyeleriyle ilerleyen korku oyunu." },
+    kelime: { ad: "Kelime Avı", fiyat: "249 TL'den", bolum: "kelime", tanim: "Gizli kelimeyi yoruma ilk yazan puanı alır." },
+    halay: { ad: "Halay", fiyat: "249 TL'den", bolum: "halay", tanim: "KATIL yazan halaya girer; damat ve gelin hediyeyle belli olur." },
+    meydan: { ad: "Meydan Yarışı", fiyat: "249 TL'den", bolum: "yaris", tanim: "Partiler hediyelerle yarışır." },
+    taraftar: { ad: "Taraftar Yarışı", fiyat: "249 TL'den", bolum: "yaris", tanim: "Takımlar hediyelerle yarışır." },
+    memleket: { ad: "Memleket Yarışı", fiyat: "249 TL'den", bolum: "yaris", tanim: "81 il yarışır; şehrini yazan katılır." },
     paket: { ad: "4 oyun paketi", fiyat: paket.fiyat, bolum: "kampanya", tanim: "Dört oyunun tamamı." }
   };
 
@@ -24,12 +24,12 @@
     var p = id.split(":"), o = Object.prototype.hasOwnProperty.call(OYUNLAR, p[1] || "") ? OYUNLAR[p[1]] : null;
     if (p[0] === "oyun" && o) return { m: o.ad + " — " + o.fiyat + "\n" + o.tanim, l: ["Sitede ayrıntıları gör", "/#" + o.bolum], d: [["al:" + p[1], "Satın al"], ["oyunlar", "Diğer oyunlar"]] };
     if (p[0] === "al" && o) return {
-      m: "Teslim edilen lisans anahtarında iade yoktur; sözleşmeler oyunun bölümünde. Aşağıdaki bağlantı hazır onay mesajını WhatsApp'ta açar. IBAN'ı yalnızca +90 530 768 07 05 numarasından veririz.",
-      l: ["WhatsApp'tan satın al", wa("Merhaba, " + o.ad + " (" + o.fiyat + ") satın almak istiyorum. Sözleşmeyi okudum. Lisans anahtarının hemen teslim edilmesini istiyorum; teslimden sonra cayma hakkımın olmayacağını ve ücret iadesi yapılmayacağını biliyor ve onaylıyorum.")],
+      m: "Siparişi sitede verirsiniz: üye olup onaylayınca hesap bilgisi sayfada görünür. Ödemeniz onaylanınca lisans anahtarı “Siparişlerim” sayfasında açılır. Teslim edilen anahtarda iade yoktur.",
+      l: p[1] === "paket" ? ["Satın al", "/software/#/al/oyun-paketi"] : ["Süre seç", "/#" + o.bolum],
       d: SON
     };
     if (id === "oyunlar") return {
-      m: "TikTok canlı yayını için oyunlarımız. Hepsi Windows 10/11, 2 haftalık lisans, 1 bilgisayar.",
+      m: "TikTok canlı yayını için oyunlarımız. Hepsi Windows 10/11, 1 bilgisayar. 2 hafta 249, 1 ay 400, 3 ay 750, süresiz 1500 TL.",
       d: Object.keys(OYUNLAR).map(function (k) { return ["oyun:" + k, OYUNLAR[k].ad + " · " + OYUNLAR[k].fiyat]; })
     };
     if (id === "kurulum") return { m: "1. Oyunun bölümünden kurulum dosyasını indirin.\n2. Windows “bilinmeyen yayıncı” derse “Ek bilgi” > “Yine de çalıştır”.\n3. Oyunu açın, lisans kodunuzu girin.\n4. Panelde TikTok kullanıcı adınızı yazıp “LIVE’a Bağlan”a basın.\nİnternet gerekir.", d: SON };
