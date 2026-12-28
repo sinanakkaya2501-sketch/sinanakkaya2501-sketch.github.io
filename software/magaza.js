@@ -161,7 +161,7 @@
     return [p ? yol([u.ad]) : yol([kategoriAdi(u.kategori), "#/k/" + u.kategori], [u.ad]),
       h("div.detay", {}, h("figure", {}, kod === "davetiye" && h("div.tanitim", {}, canliVideo(true), h("small", {}, "31 şablonun hepsi hareketli")), h("div.buyuk", {}, buyuk), altYazi, kucukler),
         h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim), h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
-          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), !p && kalp(kod)),
+          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), kod === "davetiye" && h("a.dugme.ikinci", { href: "../davetiye-dene/" }, "Ücretsiz dene"), !p && kalp(kod)),
           h("ul.sozler", {}, h("li", {}, h("b", {}, "En geç 24 saatte teslim"), "Ödeme hesaba geçince indirme açılır"), h("li", {}, h("b", {}, "WhatsApp destek"), "Kurulumda takılırsanız yazın"), h("li", {}, h("b", {}, "Teslimden sonra iade yok"), h("a", { href: "../software-satis.html" }, "Satış koşulları"))),
           uygunPaket && h("p.oneri", {}, h("span", {}, `${uygunPaket.ad} içinde ${icerik(uygunPaket).length} program ${tl(uygunPaket.fiyat)}.`), h("a", { href: "#/urun/" + uygunPaket.kod }, "Paketi gör")))),
       p ? h("section", {}, h("h2", {}, "Paketin içindekiler"), raf(icerik(p)))
