@@ -2,7 +2,8 @@
 (() => {
   "use strict";
   const WA = "https://wa.me/905307680705";
-  const urunler = window.KATALOG;
+  // "temel" alanı olanlar ayrı program değil, o programın paket sürümüdür: listelerde görünmez, ürün sayfasında seçenek olur.
+  const urunler = window.KATALOG.filter((u) => !u.temel), surumler = window.KATALOG.filter((u) => u.temel);
   const PAKETLER = [
     { kod: "paket-herkes", ad: "İşletme paketi", grup: "herkes", fiyat: 399, tanim: "AKK Kasa dahil bütün işletme programları." },
     { kod: "paket-yazilimci", ad: "Yazılımcı paketi", grup: "yazilimci", fiyat: 249, tanim: "Bütün geliştirici araçları." },
@@ -34,7 +35,8 @@
     e.append(...cocuk.flat(9).filter((c) => c || c === 0));
     return e;
   }
-  const urun = (k) => urunler.find((u) => u.kod === k);
+  const urun = (k) => window.KATALOG.find((u) => u.kod === k);
+  const aile = (k) => urun(k)?.temel || k;
   const paket = (k) => PAKETLER.find((p) => p.kod === k);
   const oyun = (k) => OYUNLAR.find((o) => o.kod === k);
   const kalem = (k) => urun(k) || paket(k) || oyun(k);
@@ -82,6 +84,7 @@
         const temeller = o.icinde || [o.temel];
         sepet = sepet.filter((k) => { const x = oyun(k); return !x || !(x.icinde || [x.temel]).some((t) => temeller.includes(t)); });
       }
+      if (urun(kod)) sepet = sepet.filter((k) => !urun(k) || aile(k) !== aile(kod)); // bir programın tek sürümü
       if (p) sepet = sepet.filter((k) => !icerik(p).some((u) => u.kod === k) && !(paket(k) && !p.grup));
       sepet.push(kod); sakla("akk-sepet", sepet); ust();
       if (!git) return bildir(kalem(kod).ad + " sepete eklendi");
@@ -153,20 +156,23 @@
   function urunSayfasi(kod) {
     const u = kalem(kod);
     if (!u) return [h("div.bos", {}, h("h1", {}, "Bu program artık satışta değil"), h("a.dugme", { href: "#/k/hepsi" }, "Bütün programlar"))];
-    const p = paket(kod), gorseller = p ? icerik(p).slice(0, 4).map((x) => [x.kod, x.ad]) : EK_GORSEL[kod] || [[kod, u.ad]];
+    const p = paket(kod), temel = u.temel || kod, secenekler = surumler.filter((x) => x.temel === temel);
+    const gorseller = p ? icerik(p).slice(0, 4).map((x) => [x.kod, x.ad]) : EK_GORSEL[temel] || [[temel, u.ad]];
     const buyuk = gorsel(gorseller[0][0], `${gorseller[0][1]} ekran görüntüsü`, false), altYazi = h("figcaption", {}, gorseller[0][1]);
     const kucukler = gorseller.length > 1 && h("div.kucukler", {}, gorseller.map(([g, ad], i) => h("button", { type: "button", "aria-pressed": !i, "aria-label": ad, onclick: (o) => { buyuk.src = `img/${g}.webp`; buyuk.alt = `${ad} ekran görüntüsü`; altYazi.textContent = ad; kucukler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === o.currentTarget)); } }, gorsel(g, ""))));
     const exe = !p && u.ozellik.some((o) => o.includes("EXE")), uygunPaket = !p && PAKETLER.find((x) => x.grup === u.grup);
-    const bilgi = p ? [] : [["Kimler için", u.kime], ["Çalıştığı yer", exe ? "Windows 10 ve 11 (EXE). Mac için HTML dosyası da gelir" : "Windows ve Mac: Chrome ya da Edge"], ["İnternet", kod === "davetiye" ? "İndirirken ve davetli linki açarken gerekir" : "Yalnızca indirirken gerekir"], ["Kayıtlar", "Bilgisayarınızda durur, bize gelmez"], ["Ödeme", "Tek sefer, abonelik yok"], ["Dil", "Türkçe"]];
+    const bilgi = p ? [] : [["Kimler için", u.kime], ["Çalıştığı yer", u.temel ? "Kasa: Windows 10 ve 11. Sipariş: Android uygulaması ya da aynı ağdaki tarayıcı" : exe ? "Windows 10 ve 11 (EXE). Mac için HTML dosyası da gelir" : "Windows ve Mac: Chrome ya da Edge"], ["İnternet", kod === "davetiye" ? "İndirirken ve davetli linki açarken gerekir" : "Yalnızca indirirken gerekir"], ["Kayıtlar", "Bilgisayarınızda durur, bize gelmez"], ["Ödeme", "Tek sefer, abonelik yok"], ["Dil", "Türkçe"]];
     return [p ? yol([u.ad]) : yol([kategoriAdi(u.kategori), "#/k/" + u.kategori], [u.ad]),
       h("div.detay", {}, h("figure", {}, kod === "davetiye" && h("div.tanitim", {}, canliVideo(true), h("small", {}, "31 şablonun hepsi hareketli")), h("div.buyuk", {}, buyuk), altYazi, kucukler),
-        h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim), h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
-          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), kod === "davetiye" && h("a.dugme.ikinci", { href: "../davetiye-dene/" }, "Ücretsiz dene"), !p && kalp(kod)),
+        h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim),
+          secenekler.length > 0 && h("div.surumler", { role: "group", "aria-label": "Sürüm seçin" }, [[urun(temel), "Standart"], ...secenekler.map((x) => [x, x.surum])].map(([x, ad]) => h("a", { href: "#/urun/" + x.kod, ...(x.kod === kod && { "aria-current": "true" }) }, h("b", {}, ad), h("span", {}, tl(x.fiyat))))),
+          h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
+          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), kod === "davetiye" && h("a.dugme.ikinci", { href: "../davetiye-dene/" }, "Ücretsiz dene"), !p && !u.temel && kalp(kod)),
           h("ul.sozler", {}, h("li", {}, h("b", {}, "En geç 24 saatte teslim"), "Ödeme hesaba geçince indirme açılır"), h("li", {}, h("b", {}, "WhatsApp destek"), "Kurulumda takılırsanız yazın"), h("li", {}, h("b", {}, "Teslimden sonra iade yok"), h("a", { href: "../software-satis.html" }, "Satış koşulları"))),
           uygunPaket && h("p.oneri", {}, h("span", {}, `${uygunPaket.ad} içinde ${icerik(uygunPaket).length} program ${tl(uygunPaket.fiyat)}.`), h("a", { href: "#/urun/" + uygunPaket.kod }, "Paketi gör")))),
       p ? h("section", {}, h("h2", {}, "Paketin içindekiler"), raf(icerik(p)))
         : [h("div.bilgi", {}, h("section", {}, h("h2", {}, "Neler yapar?"), h("ul.ozellik", {}, u.ozellik.map((o) => h("li", {}, o)))), h("section", {}, h("h2", {}, "Bilmeniz gerekenler"), h("dl", {}, bilgi.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))))),
-          kod === "pos" && h("p.uyari", {}, "AKK Kasa mali cihaz değildir. Bastığı fiş bilgi amaçlıdır; yazarkasa fişi, e-Arşiv fatura ya da Z raporu yerine geçmez. Yasal belgenizi yine yazarkasanızdan ya da e-Arşiv'den kesin. Kart çekimi POS cihazınızdan yapılır; program cihaza bağlanmaz. Tek bilgisayarda çalışır, şubeler arası eşleme yoktur."),
+          temel === "pos" && h("p.uyari", {}, "AKK Kasa mali cihaz değildir. Bastığı fiş bilgi amaçlıdır; yazarkasa fişi, e-Arşiv fatura ya da Z raporu yerine geçmez. Yasal belgenizi yine yazarkasanızdan ya da e-Arşiv'den kesin. Kart çekimi POS cihazınızdan yapılır; program cihaza bağlanmaz. " + (u.temel ? "Kayıtlar tek kasa bilgisayarında durur; telefonlar ona yerel ağdan bağlanır, kasa açık olmalıdır. Bağlantı şifrelenmez, misafir Wi-Fi'ından ayrı bir ağ kullanın. " : "Tek bilgisayarda çalışır, ") + "Şubeler arası eşleme yoktur."),
           h("section", {}, h("h2", {}, "Benzer programlar"), raf(urunler.filter((x) => x.kategori === u.kategori && x.kod !== kod).slice(0, 4)))]];
   }
 
