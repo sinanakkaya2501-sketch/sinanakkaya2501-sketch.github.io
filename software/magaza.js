@@ -5,12 +5,10 @@
   // "temel" alanı olanlar ayrı program değil, o programın paket sürümüdür: listelerde görünmez, ürün sayfasında seçenek olur.
   const urunler = window.KATALOG.filter((u) => !u.temel), surumler = window.KATALOG.filter((u) => u.temel);
   const PAKETLER = [
-    { kod: "paket-herkes", ad: "İşletme paketi", grup: "herkes", fiyat: 399, tanim: "AKK Kasa dahil bütün işletme programları." },
-    { kod: "paket-yazilimci", ad: "Yazılımcı paketi", grup: "yazilimci", fiyat: 249, tanim: "Bütün geliştirici araçları." },
-    { kod: "paket-tumu", ad: "Tüm programlar", grup: null, fiyat: 549, tanim: "Mağazadaki her program." },
+    { kod: "paket-herkes", ad: "İşletme paketi", grup: "herkes", fiyat: 921, tanim: "AKK Kasa dahil bütün işletme programları." },
   ];
-  const KATEGORILER = [["satis", "Satış ve kasa"], ["musteri", "Müşteri ve randevu"], ["ekip", "Ekip ve ödemeler"], ["veri", "Veri ve metin araçları"], ["kod", "Yazılımcı araçları"]];
-  const FIYATLAR = [["", "Hepsi", 0, 1e9], ["a", "40 TL altı", 0, 39.99], ["b", "40 - 70 TL", 40, 70], ["c", "70 TL üstü", 70.01, 1e9]];
+  const KATEGORILER = [["satis", "Satış ve kasa"], ["musteri", "Müşteri ve randevu"], ["ekip", "Ekip ve ödemeler"], ["veri", "Veri ve metin araçları"]].filter(([k]) => urunler.some((u) => u.kategori === k));
+  const FIYATLAR = [["", "Hepsi", 0, 1e9], ["a", "100 TL altı", 0, 99.99], ["b", "100 - 160 TL", 100, 160], ["c", "160 TL üstü", 160.01, 1e9]];
   const EK_GORSEL = { pos: [["pos", "Satış ekranı"], ["pos-5", "Otomatik ürün ekleme"], ["pos-2", "Ürün ve stok"], ["pos-3", "Raporlar"], ["pos-4", "Kasiyer girişi"]], davetiye: [["davetiye", "Düğün davetiyesi"], ["davetiye-2", "Sünnet davetiyesi"], ["davetiye-3", "İftar daveti"]] };
   /* Oyunlar ana sitede tanıtılır, siparişi burada verilir. Fiyatlar sunucudaki oyunlar.js ile aynı olmalı. */
   const OYUNLAR = [
@@ -18,9 +16,9 @@
     ["oyun-kelime", "Kelime Avı", "kelime/soru.png", "KelimeAvi"], ["oyun-halay", "Halay", "halay/halay.png", "Halay"],
     ["oyun-meydan", "Meydan Yarışı", "yaris/siyaset.png", "MeydanYarisi"], ["oyun-taraftar", "Taraftar Yarışı", "yaris/lig.png", "TaraftarYarisi"],
     ["oyun-memleket", "Memleket Yarışı", "yaris/memleket.png", "MemleketYarisi"],
-  ].flatMap(([temel, ad, resim, dosya]) => [["", "2 hafta", 249], ["-30", "1 ay", 400], ["-90", "3 ay", 750], ["-0", "süresiz", 1500]]
+  ].flatMap(([temel, ad, resim, dosya]) => [["", "2 hafta", 575], ["-30", "1 ay", 924], ["-90", "3 ay", 1732], ["-0", "süresiz", 3465]]
     .map(([ek, sure, fiyat]) => ({ kod: temel + ek, temel, ad: `${ad} (${sure})`, resim, dosya, fiyat, not: `${sure === "süresiz" ? "Süresiz" : sure} lisans, 1 bilgisayar` })));
-  OYUNLAR.push({ kod: "oyun-paketi", temel: "oyun-paketi", ad: "4 oyun yayıncı paketi", resim: "halay/kalabalik.png", fiyat: 800, not: "Düşme Sakın!, Karanlık Konak, Kelime Avı, Halay", icinde: ["oyun-dusmesakin", "oyun-konak", "oyun-kelime", "oyun-halay"] });
+  OYUNLAR.push({ kod: "oyun-paketi", temel: "oyun-paketi", ad: "4 oyun yayıncı paketi", resim: "halay/kalabalik.png", fiyat: 1848, not: "Düşme Sakın!, Karanlık Konak, Kelime Avı, Halay", icinde: ["oyun-dusmesakin", "oyun-konak", "oyun-kelime", "oyun-halay"] });
   const DURUM = { teslim: ["Teslim edildi", "yesil"], bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
 
   const $ = (s) => document.querySelector(s);
@@ -120,14 +118,14 @@
   /* ---- Sayfalar ---- */
   function anasayfa() {
     const vitrin = (kod, baslik, yazi, resim) => h("article.vitrin." + kod, {}, h("div", {}, h("h2", {}, baslik), h("p", {}, yazi),
-      h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"), kod === "davetiye" && h("a.dene", { href: "../davetiye-dene/" }, "Ücretsiz deneyin"))),
+      h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"), h("a.dene", { href: kod === "davetiye" ? "../davetiye-dene/" : "../kasa-dene/" }, "Ücretsiz deneyin"))),
       h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, kod === "davetiye" ? canliVideo(false) : gorsel(resim, "", false)));
     return [
       h("section.vitrinler", {}, h("h1.gizli", {}, "AKK Software programları"),
         vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "Barkodu okutun, ürünün adı kendiliğinden gelsin. AKK Kasa para üstünü hesaplar, satılanı stoktan düşer.", "pos"),
         vitrin("davetiye", "Bilgileri yazın, davetiye hazır olsun", "AKK Davetiye düğün, kına, sünnet ve açılış için kart hazırlar. Linki WhatsApp'tan gönderirsiniz.", "davetiye")),
       h("ul.guven", { "aria-label": "Almadan önce" },
-        h("li", {}, h("b", {}, "Önce deneyin"), "Davetiyeyi ", h("a", { href: "../davetiye-dene/" }, "ücretsiz hazırlayıp görün"), "; yayın oyunlarının her biri ", h("a", { href: "../#satis" }, "10 dakika ücretsiz"), ". Programların ekran görüntüleri ürün sayfalarında."),
+        h("li", {}, h("b", {}, "Önce deneyin"), h("a", { href: "../kasa-dene/" }, "Kasayı"), " ve ", h("a", { href: "../davetiye-dene/" }, "davetiyeyi"), " ücretsiz deneyin; yayın oyunlarının her biri ", h("a", { href: "../#satis" }, "10 dakika ücretsiz"), ". Programların ekran görüntüleri ürün sayfalarında."),
         h("li", {}, h("b", {}, "Aklınıza takılanı sorun"), h("a", { href: WA, target: "_blank", rel: "noopener" }, "WhatsApp: +90 530 768 07 05")),
         h("li", {}, h("b", {}, "Kurulumda yalnız değilsiniz"), "Takılırsanız WhatsApp'tan yazın, birlikte kuralım."),
         h("li", {}, h("b", {}, "Tek ödeme, abonelik yok"), "Kayıtlarınız kendi bilgisayarınızda durur, bize gelmez.")),
@@ -172,7 +170,7 @@
         h("div", {}, h("h1", {}, u.ad), h("p.tanim", {}, u.tanim),
           secenekler.length > 0 && h("div.surumler", { role: "group", "aria-label": "Sürüm seçin" }, [[urun(temel), "Standart"], ...secenekler.map((x) => [x, x.surum])].map(([x, ad]) => h("a", { href: "#/urun/" + x.kod, ...(x.kod === kod && { "aria-current": "true" }) }, h("b", {}, ad), h("span", {}, tl(x.fiyat))))),
           h("b.fiyat", {}, tl(u.fiyat)), h("small", {}, "Tek ödeme. Gösterilen fiyat ödeyeceğiniz toplam tutardır."),
-          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), kod === "davetiye" && h("a.dugme.ikinci", { href: "../davetiye-dene/" }, "Ücretsiz dene"), !p && !u.temel && kalp(kod)),
+          h("div.sira", {}, h("button.dugme.sari", { type: "button", onclick: () => ekle(kod, true) }, "Hemen al"), sepetDugmesi(kod), (kod === "davetiye" || temel === "pos") && h("a.dugme.ikinci", { href: kod === "davetiye" ? "../davetiye-dene/" : "../kasa-dene/" }, "Ücretsiz dene"), !p && !u.temel && kalp(kod)),
           h("ul.sozler", {}, h("li", {}, h("b", {}, "En geç 24 saatte teslim"), "Ödeme hesaba geçince indirme açılır"), h("li", {}, h("b", {}, "WhatsApp destek"), "Kurulumda takılırsanız yazın"), h("li", {}, h("b", {}, "Teslimden sonra iade yok"), h("a", { href: "../software-satis.html" }, "Satış koşulları"))),
           uygunPaket && h("p.oneri", {}, h("span", {}, `${uygunPaket.ad} içinde ${icerik(uygunPaket).length} program ${tl(uygunPaket.fiyat)}.`), h("a", { href: "#/urun/" + uygunPaket.kod }, "Paketi gör")))),
       p ? h("section", {}, h("h2", {}, "Paketin içindekiler"), raf(icerik(p)))
