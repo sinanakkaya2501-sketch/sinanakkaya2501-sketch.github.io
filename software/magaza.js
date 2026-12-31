@@ -120,12 +120,17 @@
   /* ---- Sayfalar ---- */
   function anasayfa() {
     const vitrin = (kod, baslik, yazi, resim) => h("article.vitrin." + kod, {}, h("div", {}, h("h2", {}, baslik), h("p", {}, yazi),
-      h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"))),
+      h("div.sira", {}, h("a.dugme.sari", { href: "#/urun/" + kod, "aria-label": urun(kod).ad + ": programı incele" }, "Programı incele"), h("b.fiyat", {}, tl(urun(kod).fiyat)), h("span", {}, "tek ödeme"), kod === "davetiye" && h("a.dene", { href: "../davetiye-dene/" }, "Ücretsiz deneyin"))),
       h("a", { href: "#/urun/" + kod, tabIndex: -1, "aria-hidden": "true" }, kod === "davetiye" ? canliVideo(false) : gorsel(resim, "", false)));
     return [
       h("section.vitrinler", {}, h("h1.gizli", {}, "AKK Software programları"),
         vitrin("pos", "Kasanız, stokunuz ve kasiyeriniz tek ekranda", "Barkodu okutun, ürünün adı kendiliğinden gelsin. AKK Kasa para üstünü hesaplar, satılanı stoktan düşer.", "pos"),
         vitrin("davetiye", "Bilgileri yazın, davetiye hazır olsun", "AKK Davetiye düğün, kına, sünnet ve açılış için kart hazırlar. Linki WhatsApp'tan gönderirsiniz.", "davetiye")),
+      h("ul.guven", { "aria-label": "Almadan önce" },
+        h("li", {}, h("b", {}, "Önce deneyin"), "Davetiyeyi ", h("a", { href: "../davetiye-dene/" }, "ücretsiz hazırlayıp görün"), "; yayın oyunlarının her biri ", h("a", { href: "../#satis" }, "10 dakika ücretsiz"), ". Programların ekran görüntüleri ürün sayfalarında."),
+        h("li", {}, h("b", {}, "Aklınıza takılanı sorun"), h("a", { href: WA, target: "_blank", rel: "noopener" }, "WhatsApp: +90 530 768 07 05")),
+        h("li", {}, h("b", {}, "Kurulumda yalnız değilsiniz"), "Takılırsanız WhatsApp'tan yazın, birlikte kuralım."),
+        h("li", {}, h("b", {}, "Tek ödeme, abonelik yok"), "Kayıtlarınız kendi bilgisayarınızda durur, bize gelmez.")),
       h("section", {}, h("div.bas", {}, h("h2", {}, "Paketler")), h("div.paketler", {}, PAKETLER.map(paketKarti))),
       KATEGORILER.map(([k, ad]) => { const l = urunler.filter((u) => u.kategori === k); return h("section", {}, h("div.bas", {}, h("h2", {}, ad), h("a", { href: "#/k/" + k }, `${l.length} programın hepsi`)), raf(l.slice(0, 5))); }),
       teslimat(true),
