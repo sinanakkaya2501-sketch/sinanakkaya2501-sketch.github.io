@@ -47,16 +47,14 @@
   $$("[data-shop-chip]").forEach(function (chip) {
     if (((shop.products || {})[chip.dataset.shopChip] || {}).satista) chip.textContent = "Satışta";
   });
-  /* AKK Software penceresi: oturumda bir kez */
-  var yazilim = $("#yazilim-pencere"), yazilimAcilacak = false;
+  /* AKK Software penceresi */
+  var yazilim = $("#yazilim-pencere");
   if (yazilim) {
     $(".kampanya-kapat", yazilim).addEventListener("click", function () { yazilim.close(); });
     yazilim.addEventListener("click", function (e) { if (e.target === yazilim) yazilim.close(); });
-    try { yazilimAcilacak = !location.hash && sessionStorage.getItem("yazilim") !== "1"; if (yazilimAcilacak) sessionStorage.setItem("yazilim", "1"); } catch (e) {}
-    if (yazilimAcilacak) setTimeout(function () { yazilim.showModal(); }, 900);
   }
 
-  /* 4 oyun paketi: oturumda bir kez kendiliğinden açılır, menüden yine açılabilir */
+  /* 4 oyun paketi: yalnız menüden açılır; reklamdan gelen ziyaretçinin önüne pencere çıkmaz */
   var kampanya = $("#kampanya"), paket = shop.paket || {};
   if (kampanya && paket.goster) {
     var kapat = function () { kampanya.close(); };
@@ -64,12 +62,14 @@
     $(".kampanya-kapat", kampanya).addEventListener("click", kapat);
     kampanya.addEventListener("click", function (e) { if (e.target === kampanya) kapat(); });
     $$("[data-kampanya]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); goster(); }); });
-    var gordu = false;
-    try { gordu = sessionStorage.getItem("kampanya") === "1"; sessionStorage.setItem("kampanya", "1"); } catch (e) {}
-    // Aynı ziyarette iki pencere üst üste gelmesin: önce yazılım penceresi, paket sonraki açılışta.
-    if (!gordu && !location.hash && !yazilimAcilacak) setTimeout(goster, 1200);
-    else if (yazilimAcilacak) try { sessionStorage.removeItem("kampanya"); } catch (e) {}
   }
+
+  /* Oyun videoları ekrana girince oynar; hareketi azalt açıksa düğmelerle elle oynatılır. */
+  var azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var izle = "IntersectionObserver" in window && new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.intersectionRatio > 0.5) x.target.play().catch(function () { x.target.controls = true; }); else x.target.pause(); });
+  }, { threshold: [0, 0.6] });
+  $$(".oyun-video").forEach(function (v) { if (azHareket || !izle) v.controls = true; else izle.observe(v); });
 
   /* Kartlar */
   var worlds = $$(".world");

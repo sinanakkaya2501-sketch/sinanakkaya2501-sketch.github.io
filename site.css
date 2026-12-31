@@ -319,3 +319,12 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .raf-adim b { display: block; font: 800 1.1rem/1.4 var(--display); color: #ffd166; }
 .raf-not { font-size: .9rem; opacity: .85; margin: 8px 0 0; }
 @media (max-width: 760px) { .raf-ok { display: none; } }
+
+.intro h1 span { padding-top: .08em; }
+.intro-git { display: table; margin-top: 12px; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--white); font-weight: 700; text-decoration: none; }
+.stage:first-of-type { min-height: 0; }
+.oyun-video { display: block; width: 100%; height: 420px; object-fit: contain; background: #0b0720; }
+.guven { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 28px 0; padding: 0; list-style: none; }
+.guven li { padding: 14px 16px; border: 1px solid rgb(255 255 255 / .18); border-radius: 14px; }
+.guven b { display: block; color: #ffd166; }
+.guven a { color: inherit; font-weight: 700; }
