@@ -1,26 +1,26 @@
 {
  "dusmesakin": {
   "version": "0.3.1",
-  "sha256": "4bd04ab0f226506f4744e429e4edf99a5a0d71d2cd76481a8c6579980c48bd35"
+  "sha256": "2e6744088ec73057da623c0d23906bc5049c3d47bbcce56a1f18e758f8e7808a"
  },
  "kelimeavi": {
   "version": "0.3.1",
-  "sha256": "ac0088fe00b0c54e0e35f4905040ed947607b7ee8d43e39a28f47794782162fc"
+  "sha256": "c157199b49402ad78ff8bbc6193ce73cf8d1453e759cad527d26f08d66655259"
  },
  "halay": {
   "version": "0.4.1",
-  "sha256": "bb96892e6f7c8e21965b8f23edfa2cb32e0efc8f00cacb49020aa168c137c202"
+  "sha256": "cad271c4e528d22597ec9c11431fd6287b4d39a73b71f0a7a70d699c2fc01b79"
  },
  "siyaset": {
   "version": "0.3.2",
-  "sha256": "81d61ec195058348f0ba339e20dc76916012a62fa86575443ec6e4073be7ecf2"
+  "sha256": "e53198bd96e854cd1cfffea4fa9d1adb6f3efde28e7cffa138a02b3be7539ef1"
  },
  "lig": {
   "version": "0.3.2",
-  "sha256": "30d2b9d0c624d299b7da2ec98d1188e16ba62b56f6b566a116375b6ec4ddf77f"
+  "sha256": "440551ae33c897207ff309b1ed3c4ca4fa7564487b2f2217489a8c9258aac2b1"
  },
  "memleket": {
   "version": "0.3.2",
-  "sha256": "65fb7d5eb59688e5e9bf120a94ef6a8719e841e3a696c8f7ebd68e1c696634f0"
+  "sha256": "56778d7fadb7baa5f9328ec9c27adcd45c07e59a7ef2ce17d3cef1d77995e700"
  }
 }
