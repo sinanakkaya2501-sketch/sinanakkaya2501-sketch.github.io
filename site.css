@@ -328,3 +328,5 @@ dialog.game { width: 100%; height: 100%; max-width: none; max-height: none; marg
 .guven li { padding: 14px 16px; border: 1px solid rgb(255 255 255 / .18); border-radius: 14px; }
 .guven b { display: block; color: #ffd166; }
 .guven a { color: inherit; font-weight: 700; }
+
+.fiyatlar s { display: block; font-size: .8rem; opacity: .6; }

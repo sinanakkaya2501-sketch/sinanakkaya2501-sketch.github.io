@@ -16,9 +16,9 @@
     ["oyun-kelime", "Kelime Avı", "kelime/soru.png", "KelimeAvi"], ["oyun-halay", "Halay", "halay/halay.png", "Halay"],
     ["oyun-meydan", "Meydan Yarışı", "yaris/siyaset.png", "MeydanYarisi"], ["oyun-taraftar", "Taraftar Yarışı", "yaris/lig.png", "TaraftarYarisi"],
     ["oyun-memleket", "Memleket Yarışı", "yaris/memleket.png", "MemleketYarisi"],
-  ].flatMap(([temel, ad, resim, dosya]) => [["", "2 hafta", 575], ["-30", "1 ay", 924], ["-90", "3 ay", 1732], ["-0", "süresiz", 3465]]
+  ].flatMap(([temel, ad, resim, dosya]) => [["", "2 hafta", 249], ["-30", "1 ay", 1052], ["-90", "3 ay", 1974], ["-0", "süresiz", 2962]]
     .map(([ek, sure, fiyat]) => ({ kod: temel + ek, temel, ad: `${ad} (${sure})`, resim, dosya, fiyat, not: `${sure === "süresiz" ? "Süresiz" : sure} lisans, 1 bilgisayar` })));
-  OYUNLAR.push({ kod: "oyun-paketi", temel: "oyun-paketi", ad: "4 oyun yayıncı paketi", resim: "halay/kalabalik.png", fiyat: 1848, not: "Düşme Sakın!, Karanlık Konak, Kelime Avı, Halay", icinde: ["oyun-dusmesakin", "oyun-konak", "oyun-kelime", "oyun-halay"] });
+  OYUNLAR.push({ kod: "oyun-paketi", temel: "oyun-paketi", ad: "4 oyun yayıncı paketi", resim: "halay/kalabalik.png", fiyat: 800, not: "Düşme Sakın!, Karanlık Konak, Kelime Avı, Halay", icinde: ["oyun-dusmesakin", "oyun-konak", "oyun-kelime", "oyun-halay"] });
   const DURUM = { teslim: ["Teslim edildi", "yesil"], bekliyor: ["Ödeme bekliyor", "sari"], hazir: ["İndirmeye hazır", "yesil"], indirildi: ["İndirildi", "gri"], iptal: ["İptal edildi", "gri"], "suresi-doldu": ["İndirme süresi doldu", "gri"] };
 
   const $ = (s) => document.querySelector(s);
@@ -189,6 +189,16 @@
     const liste = [...new Set(sepet.flatMap((k) => oyun(k)?.icinde || [k]).map(sayfa))];
     return liste.map((x, i) => [i ? ", " : "", h("a", { href: `../${x}-satis.html`, target: "_blank", rel: "noopener" }, liste.length > 1 ? `${adlar[x]} satış sözleşmesi` : "Satış sözleşmesini")]);
   }
+  // Hoş geldin kuponu: burada yalnız gösterilir, indirimi sunucu hesaplar ve koşulu denetler.
+  const KUPON = "HOSGELDIN10";
+  const kuponVar = () => { try { return localStorage.getItem("akk-kupon") === KUPON; } catch { return false; } };
+  const kuponYaz = (v) => { try { v ? localStorage.setItem("akk-kupon", v) : localStorage.removeItem("akk-kupon"); } catch { /* gizli pencere */ } };
+  function kuponAlani() {
+    if (kuponVar()) return h("p.kupon", {}, `Kupon ${KUPON}: -${tl(Math.floor(toplam() / 10))} `, h("button.metin", { type: "button", onclick: () => { kuponYaz(""); ciz(); } }, "Kaldır"));
+    const g = h("input", { type: "text", name: "kupon", placeholder: "Kupon kodu", "aria-label": "Kupon kodu" }), uyari = h("small", { role: "alert" });
+    return h("form.kupon", { onsubmit: (o) => { o.preventDefault(); if (g.value.trim().toUpperCase() !== KUPON) { uyari.textContent = "Kupon geçersiz."; return; } kuponYaz(KUPON); ciz(); } }, g, h("button.dugme.ikinci", {}, "Uygula"), uyari);
+  }
+  window.addEventListener("akk-kupon", () => ciz());
   function sepetSayfasi() {
     if (!sepet.length) return [h("div.bos", {}, h("h1", {}, "Sepetiniz boş"), h("p", {}, "Beğendiğiniz programları ekleyin, tek seferde alın."), h("a.dugme", { href: "#/k/hepsi" }, "Programlara bak"))];
     const cikar = (k) => { sepet = sepet.filter((x) => x !== k); sakla("akk-sepet", sepet); ciz(); };
@@ -200,14 +210,16 @@
       if (!eposta) { donus = "#/sepet"; location.hash = "#/hesap"; return; }
       siparis.disabled = true; hata.textContent = "";
       try {
-        const s = await uye.cagir({ islem: "siparis", kalemler: sepet, onay: true });
+        const s = await uye.cagir({ islem: "siparis", kalemler: sepet, onay: true, kupon: kuponVar() ? KUPON : "" });
+        kuponYaz("");
         sepet = []; onayli = false; sakla("akk-sepet", sepet); yeniSiparis = s.no; location.hash = "#/siparislerim";
-      } catch (e) { hata.textContent = e.message; siparis.disabled = false; }
+      } catch (e) { if (/kupon/i.test(e.message)) { kuponYaz(""); alert(e.message); ciz(); return; } hata.textContent = e.message; siparis.disabled = false; }
     } }, eposta ? "Siparişi ver" : "Giriş yap ve sipariş ver");
     return [h("h1", {}, "Sepetim"), h("div.sepet", {},
       h("div", {}, h("ul.kalemler", {}, sepet.map((k) => h("li", {}, h("a", { href: oyunAdresi(k) || "#/urun/" + k }, oyun(k) ? h("img", { src: "../assets/" + oyun(k).resim, alt: "", width: 1200, height: 750 }) : gorsel(paket(k) ? icerik(paket(k))[0].kod : k, "")), h("div", {}, h("a", { href: oyunAdresi(k) || "#/urun/" + k }, kalem(k).ad), h("small", {}, oyun(k) ? oyun(k).not : paket(k) ? `${icerik(paket(k)).length} program` : urun(k).kime)), h("b", {}, tl(kalem(k).fiyat)), h("button.metin", { type: "button", onclick: () => cikar(k), "aria-label": `${kalem(k).ad} çıkar` }, "Çıkar")))),
         uygun && h("p.oneri", {}, h("span", {}, `${uygun.ad} ${tl(uygun.fiyat)}: sepetinizden daha ucuz, ${icerik(uygun).length} program içerir.`), h("button.dugme", { type: "button", onclick: () => { ekle(uygun.kod, true); ciz(); } }, "Pakete geç"))),
-      h("aside.ozet", {}, h("h2", {}, "Sipariş özeti"), h("p.toplam", {}, `${sepet.length} ürün`, h("b.fiyat", {}, tl(toplam()))),
+      h("aside.ozet", {}, h("h2", {}, "Sipariş özeti"), h("p.toplam", {}, `${sepet.length} ürün`, h("b.fiyat", {}, tl(toplam() - (kuponVar() ? Math.floor(toplam() / 10) : 0)))),
+        kuponAlani(),
         h("label.onay", {}, h("input", { type: "checkbox", checked: onayli, onchange: (o) => { onayli = o.target.checked; hata.textContent = ""; } }), h("span", {}, sozlesmeler(), " okudum. ", ONAY)),
         hata, siparis, h("small", {}, "Siparişten sonra hesap bilgisi sayfada görünür. Ödeme havale ya da EFT ile yapılır; kart bilgisi istenmez.")))];
   }
